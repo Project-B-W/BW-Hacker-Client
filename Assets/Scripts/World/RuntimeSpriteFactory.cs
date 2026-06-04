@@ -1,0 +1,68 @@
+using UnityEngine;
+
+public static class RuntimeSpriteFactory
+{
+    private static Sprite circleSprite;
+    private static Sprite squareSprite;
+
+    public static Sprite GetCircleSprite()
+    {
+        if (circleSprite != null)
+        {
+            return circleSprite;
+        }
+
+        const int textureSize = 64;
+        var texture = new Texture2D(textureSize, textureSize, TextureFormat.RGBA32, false);
+        texture.filterMode = FilterMode.Bilinear;
+
+        float radius = (textureSize - 1) * 0.5f;
+        Vector2 center = new Vector2(radius, radius);
+
+        for (int y = 0; y < textureSize; y++)
+        {
+            for (int x = 0; x < textureSize; x++)
+            {
+                float distance = Vector2.Distance(new Vector2(x, y), center);
+                texture.SetPixel(x, y, distance <= radius ? Color.white : Color.clear);
+            }
+        }
+
+        texture.Apply();
+        circleSprite = CreateSprite(texture, textureSize);
+        return circleSprite;
+    }
+
+    public static Sprite GetSquareSprite()
+    {
+        if (squareSprite != null)
+        {
+            return squareSprite;
+        }
+
+        const int textureSize = 32;
+        var texture = new Texture2D(textureSize, textureSize, TextureFormat.RGBA32, false);
+        texture.filterMode = FilterMode.Point;
+
+        for (int y = 0; y < textureSize; y++)
+        {
+            for (int x = 0; x < textureSize; x++)
+            {
+                texture.SetPixel(x, y, Color.white);
+            }
+        }
+
+        texture.Apply();
+        squareSprite = CreateSprite(texture, textureSize);
+        return squareSprite;
+    }
+
+    private static Sprite CreateSprite(Texture2D texture, int textureSize)
+    {
+        return Sprite.Create(
+            texture,
+            new Rect(0f, 0f, textureSize, textureSize),
+            new Vector2(0.5f, 0.5f),
+            textureSize);
+    }
+}

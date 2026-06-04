@@ -1,0 +1,71 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public sealed class WorldClickInput : MonoBehaviour
+{
+    [SerializeField] private bool logClicks;
+    [SerializeField] private float clickRadius = 0.25f;
+
+    private Camera mainCamera;
+
+    private void Awake()
+    {
+        mainCamera = Camera.main;
+    }
+
+    private void Update()
+    {
+        if (HackingPanelView.Instance != null && HackingPanelView.Instance.IsOpen)
+        {
+            return;
+        }
+
+        if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            return;
+        }
+
+        if (mainCamera == null)
+        {
+            mainCamera = Camera.main;
+        }
+
+        if (mainCamera == null)
+        {
+            return;
+        }
+
+        Vector2 screenPosition = Mouse.current.position.ReadValue();
+        Vector3 worldPosition = mainCamera.ScreenToWorldPoint(screenPosition);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(worldPosition, clickRadius);
+
+        if (logClicks)
+        {
+            Debug.Log($"World click at {worldPosition}, radius: {clickRadius}, hits: {hits.Length}");
+        }
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (hits[i].TryGetComponent(out DummyPlayerActor dummyPlayerActor))
+            {
+                dummyPlayerActor.HandleClick();
+                return;
+            }
+
+            if (hits[i].TryGetComponent(out FileObject fileObject))
+            {
+                fileObject.HandleClick();
+                return;
+            }
+        }
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (hits[i].TryGetComponent(out SystemObject systemObject))
+            {
+                systemObject.HandleClick();
+                return;
+            }
+        }
+    }
+}
