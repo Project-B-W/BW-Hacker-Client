@@ -67,5 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "BW-Hacker-Client.slnx"
+    "dotnet.defaultSolution": "BW-Hacker-Client.slnx",
+    "dotnet.preferCSharpExtension": true
 }
