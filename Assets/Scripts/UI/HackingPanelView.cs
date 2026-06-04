@@ -15,9 +15,11 @@ public sealed class HackingPanelView : MonoBehaviour
     private readonly GUIStyle blackPasswordStyle = new GUIStyle();
     private readonly GUIStyle whitePasswordStyle = new GUIStyle();
     private readonly GUIStyle resultStyle = new GUIStyle();
+    private readonly GUIStyle panelStyle = new GUIStyle();
     private Texture2D blackTexture;
     private Texture2D whiteTexture;
     private Texture2D grayTexture;
+    private Texture2D panelTexture;
 
     private void Awake()
     {
@@ -50,6 +52,10 @@ public sealed class HackingPanelView : MonoBehaviour
         blackTexture = CreateTexture(Color.black);
         whiteTexture = CreateTexture(Color.white);
         grayTexture = CreateTexture(new Color(0.76f, 0.76f, 0.76f, 1f));
+        panelTexture = CreateTexture(Color.white);
+
+        panelStyle.normal.background = panelTexture;
+        panelStyle.border = new RectOffset(2, 2, 2, 2);
 
         ConfigurePasswordStyle(blackPasswordStyle, blackTexture);
         ConfigurePasswordStyle(whitePasswordStyle, whiteTexture);
@@ -76,7 +82,7 @@ public sealed class HackingPanelView : MonoBehaviour
         GUI.depth = -100;
 
         Rect panelRect = new Rect((Screen.width - 620f) * 0.5f, (Screen.height - 400f) * 0.5f, 620f, 400f);
-        GUI.Box(panelRect, GUIContent.none);
+        GUI.Box(panelRect, GUIContent.none, panelStyle);
 
         GUI.Label(new Rect(panelRect.x + 24f, panelRect.y + 18f, 572f, 48f), "해킹 암호 입력", titleStyle);
 

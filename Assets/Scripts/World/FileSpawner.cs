@@ -8,6 +8,28 @@ public sealed class FileSpawner : MonoBehaviour
     private const int MinFileSize = 1;
     private const int MaxFileSize = 3;
 
+    private static readonly string[] FileNames =
+    {
+        "personal_data.zip",
+        "password_note.txt",
+        "client_list.csv",
+        "account_backup.dat",
+        "secret_photo.png",
+        "access_token.key",
+        "tax_report.pdf",
+        "mail_archive.eml",
+        "browser_cookie.db",
+        "server_config.ini"
+    };
+
+    private static readonly string[] Risks =
+    {
+        "낮음",
+        "보통",
+        "높음",
+        "치명적"
+    };
+
     [SerializeField] private float spawnIntervalSeconds = 3f;
     [SerializeField] private int maxFileCount = 10;
     [SerializeField] private Vector2 spawnMin = new Vector2(-7.5f, -3f);
@@ -45,7 +67,9 @@ public sealed class FileSpawner : MonoBehaviour
 
         int value = Random.Range(MinFileValue, MaxFileValue + 1);
         int size = Random.Range(MinFileSize, MaxFileSize + 1);
-        var file = new CollectedFile(value, size);
+        string fileName = FileNames[Random.Range(0, FileNames.Length)];
+        string risk = Risks[Random.Range(0, Risks.Length)];
+        var file = new CollectedFile(fileName, risk, value, size);
 
         var fileObject = new GameObject("File");
         fileObject.transform.SetParent(transform, false);

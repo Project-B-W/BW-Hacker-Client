@@ -458,3 +458,120 @@
 비고:
 
 - 이번 수정은 UI 표시와 입력 패널 표현만 변경했으며, 파일 다운로드/업로드/해킹 판정 로직은 변경하지 않았다.
+
+---
+
+## Maintenance. 파일 획득 방식 드래그 앤 드랍 변경
+
+완료일: 2026-06-04
+
+수정 내용:
+
+- 파일 클릭 즉시 다운로드가 시작되던 흐름을 제거했다.
+- `FileObject`의 `OnMouseDown()` 기반 다운로드 호출을 제거했다.
+- `FileObject`에는 드래그 중 표시 순서를 올리는 `SetDragging()`만 남겼다.
+- `WorldClickInput`이 파일 드래그 시작, 드래그 이동, 드랍 판정을 처리하도록 변경했다.
+- 파일을 클릭한 채 이동하면 파일 오브젝트가 마우스 월드 좌표를 따라오도록 했다.
+- 마우스를 놓은 위치가 플레이어 위이면 `DownloadSystem.TryStartDownload()`를 호출하도록 했다.
+- 플레이어 위가 아닌 곳에 놓으면 파일이 현재 드랍 위치에 그대로 남도록 했다.
+- 다운로드 중에는 새 파일 드래그를 시작하지 못하도록 했다.
+- `PlayerActor`에 드랍 판정을 위한 `CircleCollider2D`를 보장하도록 했다.
+- 기존 씬에 이미 배치된 `Player`에도 런타임에서 콜라이더가 없으면 추가하도록 방어 코드를 넣었다.
+- `DummyPlayerActor`와 `SystemObject`의 `OnMouseDown()`을 제거해 월드 입력 경로를 `WorldClickInput`으로 통합했다.
+
+검증 내용:
+
+- `FileObject`에 `OnMouseDown()`과 직접 다운로드 호출이 남아 있지 않은지 확인했다.
+- `DownloadSystem.TryStartDownload()`가 `WorldClickInput.HandlePointerUp()`의 드랍 성공 경로에서만 호출되는지 확인했다.
+- `WorldClickInput`에 `BeginDrag()`, `HandlePointerUp()`, `IsOverPlayer()`, `CancelDrag()` 흐름이 있는지 확인했다.
+- `PlayerActor`가 `CircleCollider2D`를 요구하고 런타임에서 콜라이더를 보장하는지 확인했다.
+- `DummyPlayerActor`와 `SystemObject`의 직접 `OnMouseDown()` 입력 경로가 제거됐는지 확인했다.
+- Unity 배치 모드 컴파일 검증을 시도했지만, 같은 프로젝트가 이미 Unity 에디터에서 열려 있어 batchmode가 중단됐다.
+
+비고:
+
+- Unity 에디터를 닫은 뒤 `Logs/DragDropDownloadValidation.log` 경로로 배치 모드 검증을 다시 실행할 수 있다.
+- 이번 변경 후 파일은 클릭만으로 다운로드되지 않고, 플레이어에게 드래그 앤 드랍했을 때만 다운로드가 시작된다.
+
+---
+
+## Maintenance. 파일 드랍 실패 위치 유지
+
+완료일: 2026-06-04
+
+수정 내용:
+
+- 파일을 플레이어 위가 아닌 곳에 놓았을 때 원래 위치로 되돌아가던 처리를 제거했다.
+- 이제 파일은 플레이어 위에 드랍하면 다운로드가 시작되고, 다른 곳에 드랍하면 그 위치에 그대로 놓인다.
+- 해킹 패널이 열리는 등 드래그가 강제로 취소되는 상황에서는 기존처럼 드래그 시작 위치로 되돌리는 방어 처리를 유지했다.
+
+검증 내용:
+
+- `WorldClickInput.HandlePointerUp()`에서 드랍 실패 시 `draggedFileStartPosition`으로 되돌리는 코드가 제거됐는지 확인했다.
+- 플레이어 위 드랍 성공 경로의 `DownloadSystem.TryStartDownload()` 호출은 유지됐는지 확인했다.
+
+---
+
+## Maintenance. 파일명 및 메타데이터 표시
+
+완료일: 2026-06-04
+
+수정 내용:
+
+- `CollectedFile` 자료구조에 `FileName`과 `Risk`를 추가했다.
+- 기존 `Value`, `Size`는 유지했다.
+- `FileSpawner`가 파일 생성 시 파일명, 위험도, 가치, 크기를 랜덤으로 지정하도록 변경했다.
+- 랜덤 파일명 후보를 `personal_data.zip`, `password_note.txt`, `client_list.csv` 등으로 추가했다.
+- 랜덤 위험도 후보를 `낮음`, `보통`, `높음`, `치명적`으로 추가했다.
+- `FileObject`가 파일 아래에 파일명을 항상 표시하도록 했다.
+- 파일 아이콘 또는 파일명 위에 마우스를 올리면 툴팁이 표시되도록 했다.
+- 툴팁에는 파일명, 크기, 가치, 위험도를 표시한다.
+- 툴팁이 화면 밖으로 나가지 않도록 화면 경계 근처에서는 위치를 보정하도록 했다.
+
+검증 내용:
+
+- `CollectedFile`에 `FileName`, `Risk`, `Value`, `Size` 속성이 모두 있는지 확인했다.
+- `FileSpawner`에서 새 `CollectedFile(fileName, risk, value, size)` 생성자를 사용하고 있는지 확인했다.
+- `FileObject.OnGUI()`가 월드 좌표를 화면 좌표로 변환해 파일명을 표시하는지 확인했다.
+- `FileObject`가 마우스 hover 시 `크기`, `가치`, `위험도` 툴팁을 그리는지 확인했다.
+- Unity 배치 모드 컴파일 검증을 시도했지만, 같은 프로젝트가 이미 Unity 에디터에서 열려 있어 batchmode가 중단됐다.
+
+비고:
+
+- 현재 위험도는 표시 전용 메타데이터이며 게임 로직에는 영향을 주지 않는다.
+- Unity 에디터를 닫은 뒤 `Logs/FileMetadataUiValidation.log` 경로로 배치 모드 검증을 다시 실행할 수 있다.
+
+---
+
+## Maintenance. 파일 아이콘 폴더 형태 변경
+
+완료일: 2026-06-04
+
+수정 내용:
+
+- 기존 사각형 파일 아이콘 대신 간단한 폴더 형태의 런타임 Sprite를 추가했다.
+- `RuntimeSpriteFactory.GetFolderSprite()`를 추가했다.
+- 폴더 Sprite는 상단 탭과 본체가 있는 단순 실루엣으로 생성된다.
+- `FileObject`가 `RuntimeSpriteFactory.GetSquareSprite()` 대신 `GetFolderSprite()`를 사용하도록 변경했다.
+
+검증 내용:
+
+- `FileObject`가 폴더 Sprite를 참조하는지 확인했다.
+- `RuntimeSpriteFactory`에 폴더 Sprite 생성 로직과 캐시가 있는지 확인했다.
+
+---
+
+## Maintenance. 해킹 패널 불투명 배경 적용
+
+완료일: 2026-06-04
+
+수정 내용:
+
+- `HackingPanelView`에 전용 `panelStyle`을 추가했다.
+- 해킹 패널 배경에 완전 흰색 불투명 텍스처를 적용했다.
+- 기존 기본 `GUI.Box` 대신 불투명 패널 스타일을 사용하도록 변경했다.
+
+검증 내용:
+
+- `HackingPanelView`가 `Color.white` 기반 패널 텍스처를 생성하는지 확인했다.
+- 해킹 패널 `GUI.Box`가 전용 `panelStyle`을 사용하는지 확인했다.
