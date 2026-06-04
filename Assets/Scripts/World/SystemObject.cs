@@ -28,11 +28,6 @@ public sealed class SystemObject : MonoBehaviour
         transform.localScale = new Vector3(sideLength, sideLength, 1f);
     }
 
-    private void OnMouseDown()
-    {
-        HandleClick();
-    }
-
     public void HandleClick()
     {
         if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)

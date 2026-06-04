@@ -20,11 +20,6 @@ public sealed class DummyPlayerActor : MonoBehaviour
         transform.localScale = new Vector3(diameter, diameter, 1f);
     }
 
-    private void OnMouseDown()
-    {
-        HandleClick();
-    }
-
     public void HandleClick()
     {
         if (GameManager.Instance == null ||
