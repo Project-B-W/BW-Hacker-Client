@@ -13,21 +13,16 @@ public enum SystemObjectType
 public sealed class SystemObject : MonoBehaviour
 {
     [SerializeField] private SystemObjectType systemType = SystemObjectType.DarkWeb;
-    [SerializeField] private float sideLength = 1f;
 
     private void Awake()
     {
-        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-        spriteRenderer.sprite = GetSprite();
-        spriteRenderer.color = GetColor();
-        spriteRenderer.sortingOrder = 15;
+        // 스프라이트/색/스케일은 에디터에서 직접 지정한다(런타임 자동 주입/강제 스케일 제거).
+        GetComponent<SpriteRenderer>().sortingOrder = 15;
 
         BoxCollider2D boxCollider = GetComponent<BoxCollider2D>();
         boxCollider.isTrigger = false;
-        // 런타임 생성 시 스프라이트가 없어 콜라이더가 (0,0)이 되는 것을 방지(클릭 판정용).
+        // 콜라이더가 (0,0)이면 클릭이 안 되므로 클릭 판정용으로 보장.
         boxCollider.size = Vector2.one;
-
-        transform.localScale = new Vector3(sideLength, sideLength, 1f);
 
         CreateLabel();
     }
@@ -64,32 +59,6 @@ public sealed class SystemObject : MonoBehaviour
         }
     }
 
-    private Sprite GetSprite()
-    {
-        switch (systemType)
-        {
-            case SystemObjectType.Security:
-                return RuntimeSpriteFactory.GetSecuritySprite();
-            case SystemObjectType.Hacking:
-                return RuntimeSpriteFactory.GetHackingSprite();
-            default:
-                return RuntimeSpriteFactory.GetDarkWebSprite();
-        }
-    }
-
-    private Color GetColor()
-    {
-        switch (systemType)
-        {
-            case SystemObjectType.Security:
-                return new Color(0.96f, 0.5f, 0.13f, 1f); // Cloudflare 오렌지
-            case SystemObjectType.Hacking:
-                return new Color(0.85f, 0.2f, 0.2f, 1f);
-            default:
-                return new Color(0.12f, 0.08f, 0.16f, 1f); // 다크웹
-        }
-    }
-
     private string GetLabel()
     {
         switch (systemType)
@@ -103,12 +72,14 @@ public sealed class SystemObject : MonoBehaviour
         }
     }
 
+    // 라벨을 시스템 오브젝트 아래에 표시. 부모 스케일을 상쇄해 일정한 크기로 보이게 한다.
     private void CreateLabel()
     {
         var labelObject = new GameObject("Label");
         labelObject.transform.SetParent(transform, false);
 
-        float inverseScale = sideLength > 0.0001f ? 1f / sideLength : 1f;
+        float parentScale = Mathf.Abs(transform.localScale.x) > 0.0001f ? transform.localScale.x : 1f;
+        float inverseScale = 1f / parentScale;
         labelObject.transform.localScale = new Vector3(inverseScale, inverseScale, 1f) * 0.12f;
         labelObject.transform.localPosition = new Vector3(0f, -0.62f, 0f);
 

@@ -18,7 +18,11 @@ public sealed class WorldClickInput : MonoBehaviour
 
     private void Update()
     {
-        if (HackingPanelView.Instance != null && HackingPanelView.Instance.IsOpen)
+        bool modalOpen =
+            (HackingPanelView.Instance != null && HackingPanelView.Instance.IsOpen) ||
+            (InitialPasswordSetupView.Instance != null && InitialPasswordSetupView.Instance.IsOpen);
+
+        if (modalOpen)
         {
             CancelDrag();
             return;

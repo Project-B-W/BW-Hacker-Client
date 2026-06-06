@@ -38,7 +38,8 @@ public sealed class MyFolderPanelView : MonoBehaviour
         UiFactory.Place(panel.rectTransform, TopRight, TopRight, new Vector2(-16f, -16f), new Vector2(380f, 1000f));
         RectTransform p = panel.rectTransform;
 
-        Title(p, "내 폴더", -12f, 34f);
+        string nickname = GameManager.Instance != null ? GameManager.Instance.PlayerNickname : "Player";
+        Title(p, $"내 폴더 ({nickname})", -12f, 34f);
 
         statusFiles = StatusLine(p, -52f);
         statusDarkWeb = StatusLine(p, -80f);

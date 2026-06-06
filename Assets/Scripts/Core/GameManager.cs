@@ -15,6 +15,9 @@ public sealed class GameManager : MonoBehaviour
 
     public PlayerData DummyPlayerData { get; private set; }
 
+    // 로그인 씬에서 입력한 닉네임(세션). 직접 GameScene 실행 시 기본값.
+    public string PlayerNickname { get; private set; }
+
     public GameState State { get; private set; } = GameState.Playing;
 
     public bool IsPlaying => State == GameState.Playing;
@@ -30,6 +33,7 @@ public sealed class GameManager : MonoBehaviour
         }
 
         Instance = this;
+        PlayerNickname = string.IsNullOrWhiteSpace(GameSession.Nickname) ? "Player" : GameSession.Nickname;
         PlayerData = new PlayerData(InitialPlayerPersonalFileCount, InitialDarkWebScore);
         DummyPlayerData = new PlayerData(InitialDummyPersonalFileCount, InitialDarkWebScore);
     }

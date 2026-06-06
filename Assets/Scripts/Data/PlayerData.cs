@@ -65,6 +65,20 @@ public sealed class PlayerData
         }
     }
 
+    // 플레이어가 지정한 초기 암호로 설정한다.
+    public void SetPassword(bool[] newPassword)
+    {
+        if (newPassword == null || newPassword.Length != PasswordLength)
+        {
+            return;
+        }
+
+        for (int i = 0; i < PasswordLength; i++)
+        {
+            password[i] = newPassword[i];
+        }
+    }
+
     public void AddFile(CollectedFile file)
     {
         inventory.Add(file);
