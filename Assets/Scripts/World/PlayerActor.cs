@@ -10,7 +10,7 @@ public sealed class PlayerActor : MonoBehaviour
     private void Awake()
     {
         SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-        spriteRenderer.sprite = RuntimeSpriteFactory.GetCircleSprite();
+        spriteRenderer.sprite = RuntimeSpriteFactory.GetFolderSprite();
         spriteRenderer.color = playerColor;
         spriteRenderer.sortingOrder = 10;
 

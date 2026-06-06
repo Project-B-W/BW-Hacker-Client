@@ -1,58 +1,62 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
+/// <summary>
+/// 다운로드 중일 때만 표시되는 진행 바 UI(uGUI/TMP).
+/// </summary>
 public sealed class DownloadProgressView : MonoBehaviour
 {
-    private readonly GUIStyle labelStyle = new GUIStyle();
-    private readonly GUIStyle backgroundStyle = new GUIStyle();
-    private readonly GUIStyle fillStyle = new GUIStyle();
+    private const float BarWidth = 360f;
 
-    private Texture2D backgroundTexture;
-    private Texture2D fillTexture;
+    private GameObject container;
+    private TextMeshProUGUI label;
+    private RectTransform fill;
 
-    private void Awake()
+    private void Start()
     {
-        labelStyle.fontSize = 24;
-        labelStyle.normal.textColor = Color.black;
+        RectTransform root = UiRoot.Root;
 
-        backgroundTexture = CreateTexture(new Color(0.82f, 0.82f, 0.82f, 1f));
-        fillTexture = CreateTexture(Color.black);
+        Image background = UiFactory.Panel(root, "DownloadPanel", new Color(1f, 1f, 1f, 0f));
+        background.raycastTarget = false;
+        UiFactory.Place(background.rectTransform, UiFactory.TopLeft, UiFactory.TopLeft, new Vector2(16f, -184f), new Vector2(560f, 80f));
+        container = background.gameObject;
 
-        backgroundStyle.normal.background = backgroundTexture;
-        fillStyle.normal.background = fillTexture;
+        label = UiFactory.Text(background.rectTransform, "Label", 26f, Color.black, TextAlignmentOptions.MidlineLeft);
+        UiFactory.Place(label.rectTransform, UiFactory.TopLeft, UiFactory.TopLeft, new Vector2(4f, -2f), new Vector2(556f, 36f));
+
+        Image barBackground = UiFactory.Panel(background.rectTransform, "BarBg", new Color(0.82f, 0.82f, 0.82f, 1f));
+        barBackground.raycastTarget = false;
+        UiFactory.Place(barBackground.rectTransform, UiFactory.TopLeft, UiFactory.TopLeft, new Vector2(4f, -44f), new Vector2(BarWidth, 26f));
+
+        Image fillImage = UiFactory.Panel(barBackground.rectTransform, "Fill", Color.black);
+        fillImage.raycastTarget = false;
+        fill = fillImage.rectTransform;
+        fill.anchorMin = new Vector2(0f, 0f);
+        fill.anchorMax = new Vector2(0f, 1f);
+        fill.pivot = new Vector2(0f, 0.5f);
+        fill.anchoredPosition = Vector2.zero;
+        fill.sizeDelta = new Vector2(0f, 0f);
+
+        container.SetActive(false);
     }
 
-    private void OnGUI()
+    private void Update()
     {
         DownloadSystem downloadSystem = DownloadSystem.Instance;
+        bool active = downloadSystem != null && downloadSystem.IsDownloading && downloadSystem.CurrentFile != null;
 
-        if (downloadSystem == null || !downloadSystem.IsDownloading || downloadSystem.CurrentFile == null)
+        if (container.activeSelf != active)
+        {
+            container.SetActive(active);
+        }
+
+        if (!active)
         {
             return;
         }
 
-        GUI.depth = 8;
-
-        Rect labelRect = new Rect(16f, 150f, 420f, 36f);
-        Rect backgroundRect = new Rect(16f, 190f, 320f, 22f);
-        Rect fillRect = new Rect(
-            backgroundRect.x,
-            backgroundRect.y,
-            backgroundRect.width * downloadSystem.Progress,
-            backgroundRect.height);
-
-        GUI.Label(
-            labelRect,
-            $"다운로드 중... 크기 {downloadSystem.CurrentFile.Size}",
-            labelStyle);
-        GUI.Box(backgroundRect, GUIContent.none, backgroundStyle);
-        GUI.Box(fillRect, GUIContent.none, fillStyle);
-    }
-
-    private static Texture2D CreateTexture(Color color)
-    {
-        var texture = new Texture2D(1, 1);
-        texture.SetPixel(0, 0, color);
-        texture.Apply();
-        return texture;
+        label.text = $"다운로드 중... 크기 {downloadSystem.CurrentFile.Size}";
+        fill.sizeDelta = new Vector2(BarWidth * Mathf.Clamp01(downloadSystem.Progress), 0f);
     }
 }

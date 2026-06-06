@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer))]
@@ -7,35 +8,49 @@ public sealed class FileObject : MonoBehaviour
     [SerializeField] private Color fileColor = new Color(0.2f, 0.2f, 0.2f, 1f);
     [SerializeField] private float sideLength = 0.45f;
 
-    private readonly GUIStyle fileNameStyle = new GUIStyle();
-    private readonly GUIStyle tooltipStyle = new GUIStyle();
-    private readonly GUIStyle tooltipBoxStyle = new GUIStyle();
-
     private SpriteRenderer spriteRenderer;
-    private Texture2D tooltipTexture;
+    private TextMeshPro nameLabel;
 
     public CollectedFile File { get; private set; }
 
-    public void Initialize(CollectedFile file)
+    // sprite가 주어지면 그것을, 없으면 임시 파일 스프라이트를 사용한다.
+    public void Initialize(CollectedFile file, Sprite sprite = null)
     {
         File = file;
         gameObject.name = $"File_{file.FileName}_Value{file.Value}_Size{file.Size}_Risk{file.Risk}";
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sprite = sprite != null ? sprite : RuntimeSpriteFactory.GetFileSprite();
+        }
+
+        if (nameLabel != null)
+        {
+            nameLabel.text = file.FileName;
+        }
     }
 
     public void SetDragging(bool isDragging)
     {
-        if (spriteRenderer == null)
+        if (spriteRenderer != null)
         {
-            return;
+            spriteRenderer.sortingOrder = isDragging ? 40 : 20;
         }
 
-        spriteRenderer.sortingOrder = isDragging ? 40 : 20;
+        if (nameLabel != null)
+        {
+            var meshRenderer = nameLabel.GetComponent<MeshRenderer>();
+            if (meshRenderer != null)
+            {
+                meshRenderer.sortingOrder = isDragging ? 41 : 30;
+            }
+        }
     }
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        spriteRenderer.sprite = RuntimeSpriteFactory.GetFolderSprite();
+        spriteRenderer.sprite = RuntimeSpriteFactory.GetFileSprite();
         spriteRenderer.color = fileColor;
         spriteRenderer.sortingOrder = 20;
 
@@ -44,85 +59,29 @@ public sealed class FileObject : MonoBehaviour
         boxCollider.size = Vector2.one;
 
         transform.localScale = new Vector3(sideLength, sideLength, 1f);
+
+        CreateNameLabel();
     }
 
-    private void Start()
+    // 파일명을 아래에 월드 스페이스 TMP로 표시한다. 부모 스케일을 상쇄해
+    // 일정한 크기로 보이게 하고, 드래그 시 파일과 함께 이동한다.
+    private void CreateNameLabel()
     {
-        fileNameStyle.fontSize = 14;
-        fileNameStyle.alignment = TextAnchor.UpperCenter;
-        fileNameStyle.normal.textColor = Color.black;
-        fileNameStyle.wordWrap = true;
+        var labelObject = new GameObject("NameLabel");
+        labelObject.transform.SetParent(transform, false);
 
-        tooltipStyle.fontSize = 16;
-        tooltipStyle.normal.textColor = Color.black;
-        tooltipStyle.padding = new RectOffset(8, 8, 6, 6);
+        float inverseScale = sideLength > 0.0001f ? 1f / sideLength : 1f;
+        labelObject.transform.localScale = new Vector3(inverseScale, inverseScale, 1f) * 0.09f;
+        labelObject.transform.localPosition = new Vector3(0f, -0.95f, 0f);
 
-        tooltipTexture = CreateTexture(new Color(1f, 1f, 1f, 0.95f));
-        tooltipBoxStyle.normal.background = tooltipTexture;
-    }
+        nameLabel = labelObject.AddComponent<TextMeshPro>();
+        nameLabel.text = File != null ? File.FileName : string.Empty;
+        nameLabel.fontSize = 4f;
+        nameLabel.color = Color.black;
+        nameLabel.alignment = TextAlignmentOptions.Center;
+        nameLabel.rectTransform.sizeDelta = new Vector2(12f, 2f);
 
-    private void OnGUI()
-    {
-        if (File == null || Camera.main == null)
-        {
-            return;
-        }
-
-        Vector3 screenPosition = Camera.main.WorldToScreenPoint(transform.position);
-
-        if (screenPosition.z < 0f)
-        {
-            return;
-        }
-
-        float guiX = screenPosition.x;
-        float guiY = Screen.height - screenPosition.y;
-        Rect iconRect = new Rect(guiX - 24f, guiY - 24f, 48f, 48f);
-        Rect fileNameRect = new Rect(guiX - 58f, guiY + 28f, 116f, 42f);
-
-        GUI.depth = 18;
-        GUI.Label(fileNameRect, File.FileName, fileNameStyle);
-
-        Vector2 mousePosition = Event.current.mousePosition;
-
-        if (!iconRect.Contains(mousePosition) && !fileNameRect.Contains(mousePosition))
-        {
-            return;
-        }
-
-        DrawTooltip(mousePosition);
-    }
-
-    private void DrawTooltip(Vector2 mousePosition)
-    {
-        string tooltipText =
-            $"{File.FileName}\n" +
-            $"크기: {File.Size}\n" +
-            $"가치: {File.Value}\n" +
-            $"위험도: {File.Risk}";
-
-        Rect tooltipRect = new Rect(mousePosition.x + 14f, mousePosition.y + 14f, 180f, 102f);
-
-        if (tooltipRect.xMax > Screen.width)
-        {
-            tooltipRect.x = mousePosition.x - tooltipRect.width - 14f;
-        }
-
-        if (tooltipRect.yMax > Screen.height)
-        {
-            tooltipRect.y = mousePosition.y - tooltipRect.height - 14f;
-        }
-
-        GUI.depth = -20;
-        GUI.Box(tooltipRect, GUIContent.none, tooltipBoxStyle);
-        GUI.Label(tooltipRect, tooltipText, tooltipStyle);
-    }
-
-    private static Texture2D CreateTexture(Color color)
-    {
-        var texture = new Texture2D(1, 1);
-        texture.SetPixel(0, 0, color);
-        texture.Apply();
-        return texture;
+        var meshRenderer = nameLabel.GetComponent<MeshRenderer>();
+        meshRenderer.sortingOrder = 30;
     }
 }

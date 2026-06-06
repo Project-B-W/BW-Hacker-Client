@@ -1,5 +1,11 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
+/// <summary>
+/// 해킹 입력 모달(uGUI/TMP). 5칸 흑백 토글, 결과 표시, 제출/닫기 버튼을 제공한다.
+/// 공개 API(Instance/IsOpen/Open/Close)는 기존과 동일해 시스템 호출부를 바꾸지 않는다.
+/// </summary>
 public sealed class HackingPanelView : MonoBehaviour
 {
     private const int PasswordLength = 5;
@@ -9,17 +15,11 @@ public sealed class HackingPanelView : MonoBehaviour
     public bool IsOpen { get; private set; }
 
     private readonly bool[] input = new bool[PasswordLength];
-    private readonly GUIStyle titleStyle = new GUIStyle();
-    private readonly GUIStyle labelStyle = new GUIStyle();
-    private readonly GUIStyle buttonStyle = new GUIStyle();
-    private readonly GUIStyle blackPasswordStyle = new GUIStyle();
-    private readonly GUIStyle whitePasswordStyle = new GUIStyle();
-    private readonly GUIStyle resultStyle = new GUIStyle();
-    private readonly GUIStyle panelStyle = new GUIStyle();
-    private Texture2D blackTexture;
-    private Texture2D whiteTexture;
-    private Texture2D grayTexture;
-    private Texture2D panelTexture;
+    private readonly Image[] cells = new Image[PasswordLength];
+
+    private GameObject modalRoot;
+    private TextMeshProUGUI messageText;
+    private TextMeshProUGUI resultText;
 
     private void Awake()
     {
@@ -30,108 +30,137 @@ public sealed class HackingPanelView : MonoBehaviour
         }
 
         Instance = this;
+    }
 
-        titleStyle.fontSize = 36;
-        titleStyle.fontStyle = FontStyle.Bold;
-        titleStyle.normal.textColor = Color.black;
-        titleStyle.alignment = TextAnchor.MiddleCenter;
-
-        labelStyle.fontSize = 24;
-        labelStyle.normal.textColor = Color.black;
-        labelStyle.alignment = TextAnchor.MiddleCenter;
-
-        buttonStyle.fontSize = 24;
-        buttonStyle.fontStyle = FontStyle.Bold;
-        buttonStyle.normal.textColor = Color.black;
-        buttonStyle.alignment = TextAnchor.MiddleCenter;
-
-        resultStyle.fontSize = 22;
-        resultStyle.normal.textColor = Color.black;
-        resultStyle.alignment = TextAnchor.MiddleCenter;
-
-        blackTexture = CreateTexture(Color.black);
-        whiteTexture = CreateTexture(Color.white);
-        grayTexture = CreateTexture(new Color(0.76f, 0.76f, 0.76f, 1f));
-        panelTexture = CreateTexture(Color.white);
-
-        panelStyle.normal.background = panelTexture;
-        panelStyle.border = new RectOffset(2, 2, 2, 2);
-
-        ConfigurePasswordStyle(blackPasswordStyle, blackTexture);
-        ConfigurePasswordStyle(whitePasswordStyle, whiteTexture);
+    private void Start()
+    {
+        Build();
+        modalRoot.SetActive(false);
     }
 
     public void Open()
     {
         IsOpen = true;
         ResetInput();
+        RefreshCells();
+        modalRoot.SetActive(true);
+        modalRoot.transform.SetAsLastSibling();
     }
 
     public void Close()
     {
         IsOpen = false;
+        modalRoot.SetActive(false);
     }
 
-    private void OnGUI()
+    private void Build()
+    {
+        RectTransform root = UiRoot.Root;
+
+        // 전체 화면 딤(클릭 차단)
+        Image dim = UiFactory.Panel(root, "HackingModal", new Color(0f, 0f, 0f, 0.45f));
+        UiFactory.Stretch(dim.rectTransform, Vector2.zero, Vector2.zero);
+        modalRoot = dim.gameObject;
+
+        Image panel = UiFactory.Panel(dim.rectTransform, "Panel", Color.white);
+        UiFactory.Place(panel.rectTransform, UiFactory.Center, UiFactory.Center, Vector2.zero, new Vector2(680f, 460f));
+
+        TextMeshProUGUI title = UiFactory.Text(panel.rectTransform, "Title", 40f, Color.black, TextAlignmentOptions.Center);
+        UiFactory.Place(title.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, 178f), new Vector2(640f, 60f));
+        title.fontStyle = FontStyles.Bold;
+        title.text = "해킹 암호 입력";
+
+        const float cellSize = 78f;
+        const float gap = 14f;
+        float totalWidth = PasswordLength * cellSize + (PasswordLength - 1) * gap;
+        float startX = -totalWidth * 0.5f + cellSize * 0.5f;
+
+        for (int i = 0; i < PasswordLength; i++)
+        {
+            int index = i;
+            Button cell = UiFactory.Button(panel.rectTransform, "Cell" + i, Color.white);
+            UiFactory.Place(cell.image.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(startX + i * (cellSize + gap), 70f), new Vector2(cellSize, cellSize));
+
+            var outline = cell.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0f, 0f, 0f, 0.7f);
+            outline.effectDistance = new Vector2(2f, -2f);
+
+            cells[i] = cell.image;
+            cell.onClick.AddListener(() => ToggleCell(index));
+        }
+
+        messageText = UiFactory.Text(panel.rectTransform, "Message", 26f, Color.black, TextAlignmentOptions.Center);
+        UiFactory.Place(messageText.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, -20f), new Vector2(640f, 40f));
+
+        resultText = UiFactory.Text(panel.rectTransform, "Result", 24f, Color.black, TextAlignmentOptions.Center);
+        UiFactory.Place(resultText.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, -64f), new Vector2(640f, 40f));
+
+        BuildButton(panel.rectTransform, "Submit", "제출", new Vector2(-110f, -150f), OnSubmit);
+        BuildButton(panel.rectTransform, "Close", "닫기", new Vector2(110f, -150f), Close);
+
+        RefreshCells();
+    }
+
+    private static void BuildButton(RectTransform parent, string name, string label, Vector2 position, UnityEngine.Events.UnityAction onClick)
+    {
+        Button button = UiFactory.Button(parent, name, new Color(0.85f, 0.85f, 0.85f, 1f));
+        UiFactory.Place(button.image.rectTransform, UiFactory.Center, UiFactory.Center, position, new Vector2(170f, 56f));
+
+        TextMeshProUGUI text = UiFactory.Text(button.image.rectTransform, "Label", 28f, Color.black, TextAlignmentOptions.Center);
+        UiFactory.Stretch(text.rectTransform, Vector2.zero, Vector2.zero);
+        text.fontStyle = FontStyles.Bold;
+        text.text = label;
+
+        button.onClick.AddListener(onClick);
+    }
+
+    private void ToggleCell(int index)
+    {
+        input[index] = !input[index];
+        RefreshCells();
+    }
+
+    private void RefreshCells()
+    {
+        for (int i = 0; i < PasswordLength; i++)
+        {
+            if (cells[i] == null)
+            {
+                continue;
+            }
+
+            cells[i].color = input[i] ? Color.black : Color.white;
+        }
+    }
+
+    private void OnSubmit()
+    {
+        if (HackingSystem.Instance != null)
+        {
+            HackingSystem.Instance.SubmitAttempt(input);
+        }
+    }
+
+    private void Update()
     {
         if (!IsOpen)
         {
             return;
         }
 
-        GUI.depth = -100;
-
-        Rect panelRect = new Rect((Screen.width - 620f) * 0.5f, (Screen.height - 400f) * 0.5f, 620f, 400f);
-        GUI.Box(panelRect, GUIContent.none, panelStyle);
-
-        GUI.Label(new Rect(panelRect.x + 24f, panelRect.y + 18f, 572f, 48f), "해킹 암호 입력", titleStyle);
-
-        for (int i = 0; i < PasswordLength; i++)
-        {
-            Rect buttonRect = new Rect(panelRect.x + 95f + (i * 86f), panelRect.y + 96f, 68f, 68f);
-            GUIStyle passwordStyle = input[i] ? blackPasswordStyle : whitePasswordStyle;
-
-            if (GUI.Button(buttonRect, GUIContent.none, passwordStyle))
-            {
-                input[i] = !input[i];
-            }
-        }
-
-        DrawResults(panelRect);
-
-        if (GUI.Button(new Rect(panelRect.x + 120f, panelRect.y + 322f, 150f, 46f), "제출", buttonStyle))
-        {
-            HackingSystem.Instance.SubmitAttempt(input);
-        }
-
-        if (GUI.Button(new Rect(panelRect.x + 350f, panelRect.y + 322f, 150f, 46f), "닫기", buttonStyle))
-        {
-            Close();
-        }
-    }
-
-    private void DrawResults(Rect panelRect)
-    {
         HackingSystem hackingSystem = HackingSystem.Instance;
-
         if (hackingSystem == null)
         {
             return;
         }
 
-        string message = hackingSystem.IsOnCooldown
+        messageText.text = hackingSystem.IsOnCooldown
             ? $"{hackingSystem.LastMessage} ({hackingSystem.CooldownRemaining:0.0}초)"
             : hackingSystem.LastMessage;
 
-        GUI.Label(new Rect(panelRect.x + 32f, panelRect.y + 192f, 556f, 34f), message, labelStyle);
-
-        if (hackingSystem.LastResults == null)
-        {
-            return;
-        }
-
-        string resultText = string.Join(" / ", hackingSystem.LastResults);
-        GUI.Label(new Rect(panelRect.x + 32f, panelRect.y + 238f, 556f, 34f), resultText, resultStyle);
+        resultText.text = hackingSystem.LastResults != null
+            ? string.Join(" / ", hackingSystem.LastResults)
+            : string.Empty;
     }
 
     private void ResetInput()
@@ -140,24 +169,5 @@ public sealed class HackingPanelView : MonoBehaviour
         {
             input[i] = false;
         }
-    }
-
-    private void ConfigurePasswordStyle(GUIStyle style, Texture2D texture)
-    {
-        style.normal.background = texture;
-        style.hover.background = texture;
-        style.active.background = grayTexture;
-        style.focused.background = texture;
-        style.border = new RectOffset(2, 2, 2, 2);
-        style.margin = new RectOffset(0, 0, 0, 0);
-        style.padding = new RectOffset(0, 0, 0, 0);
-    }
-
-    private static Texture2D CreateTexture(Color color)
-    {
-        var texture = new Texture2D(1, 1);
-        texture.SetPixel(0, 0, color);
-        texture.Apply();
-        return texture;
     }
 }

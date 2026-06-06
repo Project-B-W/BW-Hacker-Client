@@ -3,9 +3,13 @@ using UnityEngine;
 
 public sealed class DownloadSystem : MonoBehaviour
 {
-    private const float DownloadSecondsPerSize = 0.5f;
+    [SerializeField] private float baseDownloadSecondsPerSize = 0.5f;
+    [SerializeField] private float minDownloadSecondsPerSize = 0.1f;
 
     public static DownloadSystem Instance { get; private set; }
+
+    // 증강으로 조정되는 런타임 값(작을수록 빠름).
+    private float downloadSecondsPerSize;
 
     public bool IsDownloading { get; private set; }
 
@@ -24,6 +28,13 @@ public sealed class DownloadSystem : MonoBehaviour
         }
 
         Instance = this;
+        downloadSecondsPerSize = baseDownloadSecondsPerSize;
+    }
+
+    // === 증강 효과 훅 === multiplier < 1 이면 다운로드가 빨라진다.
+    public void ApplySpeedMultiplier(float multiplier)
+    {
+        downloadSecondsPerSize = Mathf.Max(minDownloadSecondsPerSize, downloadSecondsPerSize * multiplier);
     }
 
     public bool TryStartDownload(FileObject fileObject)
@@ -48,7 +59,7 @@ public sealed class DownloadSystem : MonoBehaviour
         IsDownloading = true;
         Progress = 0f;
 
-        float duration = CurrentFile.Size * DownloadSecondsPerSize;
+        float duration = CurrentFile.Size * downloadSecondsPerSize;
         float elapsed = 0f;
 
         while (elapsed < duration)

@@ -34,6 +34,7 @@ public sealed class FileSpawner : MonoBehaviour
     [SerializeField] private int maxFileCount = 10;
     [SerializeField] private Vector2 spawnMin = new Vector2(-7.5f, -3f);
     [SerializeField] private Vector2 spawnMax = new Vector2(7.5f, 3f);
+    [SerializeField] private FileSpritePool spritePool;
 
     private readonly List<FileObject> spawnedFiles = new List<FileObject>();
     private float elapsedSeconds;
@@ -75,8 +76,10 @@ public sealed class FileSpawner : MonoBehaviour
         fileObject.transform.SetParent(transform, false);
         fileObject.transform.localPosition = GetRandomSpawnPosition();
 
+        Sprite sprite = spritePool != null ? spritePool.GetRandom() : null;
+
         FileObject fileComponent = fileObject.AddComponent<FileObject>();
-        fileComponent.Initialize(file);
+        fileComponent.Initialize(file, sprite);
 
         spawnedFiles.Add(fileComponent);
     }

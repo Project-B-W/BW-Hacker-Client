@@ -2,8 +2,11 @@ using UnityEngine;
 
 public sealed class HackingSystem : MonoBehaviour
 {
-    private const int PasswordLength = 5;
-    private const float CooldownSeconds = 5f;
+    private const int PasswordLength = PlayerData.PasswordLength;
+
+    [SerializeField] private float baseCooldownSeconds = 5f;
+    [SerializeField] private float minCooldownSeconds = 1f;
+    [SerializeField] private int baseStealAmount = 1;
 
     public static HackingSystem Instance { get; private set; }
 
@@ -15,7 +18,9 @@ public sealed class HackingSystem : MonoBehaviour
 
     public string LastMessage { get; private set; } = string.Empty;
 
-    private readonly bool[] password = new bool[PasswordLength];
+    // 증강으로 조정되는 런타임 값.
+    private float cooldownSeconds;
+    private int stealAmount;
 
     private void Awake()
     {
@@ -26,7 +31,8 @@ public sealed class HackingSystem : MonoBehaviour
         }
 
         Instance = this;
-        GeneratePassword();
+        cooldownSeconds = baseCooldownSeconds;
+        stealAmount = baseStealAmount;
     }
 
     private void Update()
@@ -37,6 +43,17 @@ public sealed class HackingSystem : MonoBehaviour
         }
 
         CooldownRemaining = Mathf.Max(0f, CooldownRemaining - Time.deltaTime);
+    }
+
+    // === 증강 효과 훅 ===
+    public void ReduceCooldown(float seconds)
+    {
+        cooldownSeconds = Mathf.Max(minCooldownSeconds, cooldownSeconds - seconds);
+    }
+
+    public void AddStealBonus(int amount)
+    {
+        stealAmount += amount;
     }
 
     public void OpenHackingPanel()
@@ -59,7 +76,9 @@ public sealed class HackingSystem : MonoBehaviour
             return false;
         }
 
-        if (attempt == null || attempt.Length != PasswordLength)
+        PlayerData target = GameManager.Instance.DummyPlayerData;
+
+        if (target == null || attempt == null || attempt.Length != PasswordLength)
         {
             LastMessage = "잘못된 암호 입력입니다.";
             return false;
@@ -71,12 +90,13 @@ public sealed class HackingSystem : MonoBehaviour
             return false;
         }
 
+        bool[] answer = target.GetPassword();
         LastResults = new string[PasswordLength];
         bool success = true;
 
         for (int i = 0; i < PasswordLength; i++)
         {
-            bool isHit = attempt[i] == password[i];
+            bool isHit = attempt[i] == answer[i];
             LastResults[i] = isHit ? "Hit" : "Miss";
 
             if (!isHit)
@@ -87,27 +107,19 @@ public sealed class HackingSystem : MonoBehaviour
 
         if (success)
         {
-            GameManager.Instance.DummyPlayerData.AddPersonalFiles(-1);
-            GameManager.Instance.PlayerData.AddPersonalFiles(1);
-            LastMessage = "해킹 성공: 개인정보 파일 +1";
-            GeneratePassword();
+            int amount = Mathf.Min(stealAmount, target.PersonalFileCount);
+            target.AddPersonalFiles(-amount);
+            GameManager.Instance.PlayerData.AddPersonalFiles(amount);
+            LastMessage = $"해킹 성공: 개인정보 파일 +{amount}";
+            // 해킹당한 더미는 암호를 새로 바꾼다.
+            target.RandomizePassword();
         }
         else
         {
-            CooldownRemaining = CooldownSeconds;
-            LastMessage = "해킹 실패: 쿨타임 5초";
+            CooldownRemaining = cooldownSeconds;
+            LastMessage = $"해킹 실패: 쿨타임 {cooldownSeconds:0.#}초";
         }
 
         return success;
-    }
-
-    private void GeneratePassword()
-    {
-        for (int i = 0; i < PasswordLength; i++)
-        {
-            password[i] = Random.value >= 0.5f;
-        }
-
-        LastResults = null;
     }
 }

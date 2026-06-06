@@ -10,7 +10,7 @@ public sealed class DummyPlayerActor : MonoBehaviour
     private void Awake()
     {
         SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-        spriteRenderer.sprite = RuntimeSpriteFactory.GetCircleSprite();
+        spriteRenderer.sprite = RuntimeSpriteFactory.GetFolderSprite();
         spriteRenderer.color = dummyColor;
         spriteRenderer.sortingOrder = 10;
 

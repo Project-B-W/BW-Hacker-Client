@@ -5,7 +5,9 @@ public sealed class GameManager : MonoBehaviour
     private const int InitialPlayerPersonalFileCount = 5;
     private const int InitialDummyPersonalFileCount = 5;
     private const int InitialDarkWebScore = 0;
-    private const int WinDarkWebScore = 100;
+
+    // 승리 목표 점수 — 인스펙터에서 임의 조정 가능.
+    [SerializeField] private int winDarkWebScore = 100;
 
     public static GameManager Instance { get; private set; }
 
@@ -17,7 +19,7 @@ public sealed class GameManager : MonoBehaviour
 
     public bool IsPlaying => State == GameState.Playing;
 
-    public int TargetDarkWebScore => WinDarkWebScore;
+    public int TargetDarkWebScore => winDarkWebScore;
 
     private void Awake()
     {
@@ -39,7 +41,7 @@ public sealed class GameManager : MonoBehaviour
             return;
         }
 
-        if (PlayerData.DarkWebScore >= WinDarkWebScore)
+        if (PlayerData.DarkWebScore >= winDarkWebScore)
         {
             State = GameState.Win;
         }
