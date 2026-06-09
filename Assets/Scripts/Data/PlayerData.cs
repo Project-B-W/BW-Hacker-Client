@@ -89,6 +89,28 @@ public sealed class PlayerData
         inventory.Clear();
     }
 
+    // 지정한 인덱스의 파일들만 인벤토리에서 제거한다(업그레이드 부분 소비용).
+    public void RemoveFilesAt(IReadOnlyList<int> indices)
+    {
+        if (indices == null || indices.Count == 0)
+        {
+            return;
+        }
+
+        var sorted = new List<int>(indices);
+        sorted.Sort();
+
+        // 뒤에서부터 제거해 인덱스가 밀리지 않게 한다.
+        for (int i = sorted.Count - 1; i >= 0; i--)
+        {
+            int idx = sorted[i];
+            if (idx >= 0 && idx < inventory.Count)
+            {
+                inventory.RemoveAt(idx);
+            }
+        }
+    }
+
     public void AddDarkWebScore(int score)
     {
         DarkWebScore += score;

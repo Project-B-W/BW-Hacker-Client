@@ -40,7 +40,9 @@ public sealed class AugmentSystem : MonoBehaviour
         return category == AugmentCategory.Security ? securityProgress : hackingProgress;
     }
 
-    // 보유 파일 전체를 해당 시스템에 업로드. 누적이 cost를 넘을 때마다 증강 부여.
+    // 업그레이드 1회: upgradeCost(50) '이상이 되는 최소 가치'만큼의 파일만 소비(배낭문제)하고
+    // 증강 1개를 부여한다. 50으로 딱 떨어지지 않으면 그 초과분이 최소 손해다.
+    // 보유 가치가 upgradeCost 미만이면 아무것도 소비하지 않고 0을 반환한다.
     public int UploadToSystem(AugmentCategory category)
     {
         if (GameManager.Instance == null ||
@@ -50,34 +52,28 @@ public sealed class AugmentSystem : MonoBehaviour
             return 0;
         }
 
-        int value = InventorySystem.Instance.UploadAllFiles();
-        if (value <= 0)
+        int spent = InventorySystem.Instance.SpendClosestTo(upgradeCost);
+        if (spent <= 0)
         {
+            // 보유 가치가 50 미만 → 업그레이드할 수 없음.
             return 0;
         }
 
         AugmentPool pool = category == AugmentCategory.Security ? securityPool : hackingPool;
 
+        // 누적은 기록용(소비 총량). 업로드 1회당 증강 1개만 부여한다.
         if (category == AugmentCategory.Security)
         {
-            securityProgress += value;
-            while (securityProgress >= upgradeCost)
-            {
-                securityProgress -= upgradeCost;
-                Grant(pool);
-            }
+            securityProgress += spent;
         }
         else
         {
-            hackingProgress += value;
-            while (hackingProgress >= upgradeCost)
-            {
-                hackingProgress -= upgradeCost;
-                Grant(pool);
-            }
+            hackingProgress += spent;
         }
 
-        return value;
+        Grant(pool);
+
+        return spent;
     }
 
     private void Grant(AugmentPool pool)

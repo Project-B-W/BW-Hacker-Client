@@ -22,6 +22,9 @@ public sealed class HackingSystem : MonoBehaviour
     private float cooldownSeconds;
     private int stealAmount;
 
+    // 해킹 성공 후 패널이 닫히면 월드로 뱉어낼 파일 수(연출 타이밍 분리용).
+    private int pendingDropAmount;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -68,6 +71,27 @@ public sealed class HackingSystem : MonoBehaviour
         HackingPanelView.Instance.Open();
     }
 
+    // 해킹 패널이 닫히는 연출이 끝난 뒤 호출된다. 더미 위치에서 파일이 터져 나오고
+    // 더미가 피격 반응(흔들림)을 재생한다.
+    public void PerformPendingDrop()
+    {
+        if (pendingDropAmount <= 0)
+        {
+            return;
+        }
+
+        int amount = pendingDropAmount;
+        pendingDropAmount = 0;
+
+        if (FileSpawner.Instance == null || DummyPlayerActor.Instance == null)
+        {
+            return;
+        }
+
+        DummyPlayerActor.Instance.PlayHackedReaction();
+        FileSpawner.Instance.SpawnFilesAround(DummyPlayerActor.Instance.transform.position, amount);
+    }
+
     public bool SubmitAttempt(bool[] attempt)
     {
         if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
@@ -108,9 +132,22 @@ public sealed class HackingSystem : MonoBehaviour
         if (success)
         {
             int amount = Mathf.Min(stealAmount, target.PersonalFileCount);
-            target.AddPersonalFiles(-amount);
-            GameManager.Instance.PlayerData.AddPersonalFiles(amount);
-            LastMessage = $"해킹 성공: 개인정보 파일 +{amount}";
+            bool canDrop = amount > 0 && FileSpawner.Instance != null && DummyPlayerActor.Instance != null;
+
+            if (canDrop)
+            {
+                // 데이터상 더미는 즉시 파일을 잃지만, 월드로 '뱉어내는' 연출은
+                // 패널이 닫힌 뒤(PerformPendingDrop)로 미뤄 순서를 보장한다.
+                target.AddPersonalFiles(-amount);
+                pendingDropAmount = amount;
+                LastMessage = $"해킹 성공: 더미가 파일 {amount}개를 뱉어냈습니다!";
+            }
+            else
+            {
+                pendingDropAmount = 0;
+                LastMessage = "해킹 성공: 더미가 뱉어낼 파일이 없습니다.";
+            }
+
             // 해킹당한 더미는 암호를 새로 바꾼다.
             target.RandomizePassword();
         }

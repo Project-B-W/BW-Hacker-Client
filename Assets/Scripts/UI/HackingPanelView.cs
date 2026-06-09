@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,7 +18,11 @@ public sealed class HackingPanelView : MonoBehaviour
     private readonly bool[] input = new bool[PasswordLength];
     private readonly Image[] cells = new Image[PasswordLength];
 
+    private static readonly Color DimColor = new Color(0f, 0f, 0f, 0.45f);
+
     private GameObject modalRoot;
+    private RectTransform panelRect;
+    private Image dimImage;
     private TextMeshProUGUI messageText;
     private TextMeshProUGUI resultText;
 
@@ -45,12 +50,54 @@ public sealed class HackingPanelView : MonoBehaviour
         RefreshCells();
         modalRoot.SetActive(true);
         modalRoot.transform.SetAsLastSibling();
+
+        // 등장 연출: 딤이 페이드 인되고 패널이 살짝 작은 상태에서 통통 튀듯 커진다.
+        panelRect.DOKill();
+        dimImage.DOKill();
+        panelRect.anchoredPosition = Vector2.zero;
+        panelRect.localScale = Vector3.one * 0.8f;
+        dimImage.color = new Color(DimColor.r, DimColor.g, DimColor.b, 0f);
+        panelRect.DOScale(1f, 0.3f).SetEase(Ease.OutBack);
+        dimImage.DOFade(DimColor.a, 0.25f);
     }
 
     public void Close()
     {
         IsOpen = false;
+        panelRect.DOKill();
+        dimImage.DOKill();
         modalRoot.SetActive(false);
+        panelRect.anchoredPosition = Vector2.zero;
+        panelRect.localScale = Vector3.one;
+        dimImage.color = DimColor;
+    }
+
+    // 해킹 성공 시: 패널이 아래로 떨어지듯 사라지고(딤도 페이드아웃) 닫힘이 끝나면
+    // 더미가 파일을 월드로 뱉어내는 연출(PerformPendingDrop)을 시작한다.
+    private void PlaySuccessClose()
+    {
+        IsOpen = false;
+        panelRect.DOKill();
+        dimImage.DOKill();
+
+        float canvasHeight = ((RectTransform)panelRect.parent).rect.height;
+        float fallY = -(canvasHeight * 0.5f + panelRect.sizeDelta.y);
+
+        Sequence seq = DOTween.Sequence();
+        seq.Append(panelRect.DOAnchorPosY(fallY, 0.45f).SetEase(Ease.InBack));
+        seq.Join(dimImage.DOFade(0f, 0.45f));
+        seq.OnComplete(() =>
+        {
+            modalRoot.SetActive(false);
+            panelRect.anchoredPosition = Vector2.zero;
+            panelRect.localScale = Vector3.one;
+            dimImage.color = DimColor;
+
+            if (HackingSystem.Instance != null)
+            {
+                HackingSystem.Instance.PerformPendingDrop();
+            }
+        });
     }
 
     private void Build()
@@ -58,12 +105,14 @@ public sealed class HackingPanelView : MonoBehaviour
         RectTransform root = UiRoot.Root;
 
         // 전체 화면 딤(클릭 차단)
-        Image dim = UiFactory.Panel(root, "HackingModal", new Color(0f, 0f, 0f, 0.45f));
+        Image dim = UiFactory.Panel(root, "HackingModal", DimColor);
         UiFactory.Stretch(dim.rectTransform, Vector2.zero, Vector2.zero);
         modalRoot = dim.gameObject;
+        dimImage = dim;
 
         Image panel = UiFactory.Panel(dim.rectTransform, "Panel", Color.white);
         UiFactory.Place(panel.rectTransform, UiFactory.Center, UiFactory.Center, Vector2.zero, new Vector2(680f, 460f));
+        panelRect = panel.rectTransform;
 
         TextMeshProUGUI title = UiFactory.Text(panel.rectTransform, "Title", 40f, Color.black, TextAlignmentOptions.Center);
         UiFactory.Place(title.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, 178f), new Vector2(640f, 60f));
@@ -135,10 +184,31 @@ public sealed class HackingPanelView : MonoBehaviour
 
     private void OnSubmit()
     {
-        if (HackingSystem.Instance != null)
+        if (HackingSystem.Instance == null)
         {
-            HackingSystem.Instance.SubmitAttempt(input);
+            return;
         }
+
+        // 쿨타임 중에는 제출이 막힌다 — 패널을 좌우로 흔들어 '지금은 안 됨'을 표현한다.
+        if (HackingSystem.Instance.IsOnCooldown)
+        {
+            PlayCooldownShake();
+            return;
+        }
+
+        bool success = HackingSystem.Instance.SubmitAttempt(input);
+        if (success)
+        {
+            PlaySuccessClose();
+        }
+    }
+
+    // 쿨타임 중 제출 거부 연출: 패널을 좌우로 짧게 흔든다.
+    private void PlayCooldownShake()
+    {
+        panelRect.DOKill();
+        panelRect.anchoredPosition = Vector2.zero;
+        panelRect.DOShakeAnchorPos(0.4f, new Vector2(24f, 0f), 18, 90, false, true);
     }
 
     private void Update()
@@ -154,9 +224,16 @@ public sealed class HackingPanelView : MonoBehaviour
             return;
         }
 
-        messageText.text = hackingSystem.IsOnCooldown
-            ? $"{hackingSystem.LastMessage} ({hackingSystem.CooldownRemaining:0.0}초)"
-            : hackingSystem.LastMessage;
+        if (hackingSystem.IsOnCooldown)
+        {
+            messageText.text = $"쿨타임 {hackingSystem.CooldownRemaining:0.0}초";
+            messageText.color = new Color(0.85f, 0.2f, 0.2f, 1f);
+        }
+        else
+        {
+            messageText.text = "해킹 가능";
+            messageText.color = new Color(0.15f, 0.6f, 0.2f, 1f);
+        }
 
         resultText.text = hackingSystem.LastResults != null
             ? string.Join(" / ", hackingSystem.LastResults)
