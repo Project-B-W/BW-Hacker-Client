@@ -115,8 +115,12 @@ public sealed class WorldClickInput : MonoBehaviour
             DownloadSystem.Instance != null &&
             DownloadSystem.Instance.TryStartDownload(fileToDrop))
         {
+            // 다운로드로 이어지면 완료(파괴)될 때까지 점유 유지.
             return;
         }
+
+        // 플레이어에게 안 들어갔으면 점유 해제 — 더미가 다시 노릴 수 있다.
+        fileToDrop.SetClaimed(false);
     }
 
     private void BeginDrag(FileObject fileObject)
@@ -134,6 +138,7 @@ public sealed class WorldClickInput : MonoBehaviour
         draggedFile = fileObject;
         draggedFileStartPosition = fileObject.transform.position;
         draggedFile.SetDragging(true);
+        draggedFile.SetClaimed(true);
     }
 
     private void CancelDrag()
@@ -145,6 +150,7 @@ public sealed class WorldClickInput : MonoBehaviour
 
         draggedFile.transform.position = draggedFileStartPosition;
         draggedFile.SetDragging(false);
+        draggedFile.SetClaimed(false);
         draggedFile = null;
     }
 

@@ -131,16 +131,20 @@ public sealed class HackingSystem : MonoBehaviour
 
         if (success)
         {
-            int amount = Mathf.Min(stealAmount, target.PersonalFileCount);
-            bool canDrop = amount > 0 && FileSpawner.Instance != null && DummyPlayerActor.Instance != null;
+            // 자물쇠(개인정보 목숨) 일부 + 더미가 모아둔 일반 파일 전부가 전리품이 된다.
+            int lockSteal = Mathf.Min(stealAmount, target.PersonalFileCount);
+            int stash = DummyPlayerActor.Instance != null ? DummyPlayerActor.Instance.CollectedFiles : 0;
+            int total = lockSteal + stash;
+            bool canDrop = total > 0 && FileSpawner.Instance != null && DummyPlayerActor.Instance != null;
 
             if (canDrop)
             {
-                // 데이터상 더미는 즉시 파일을 잃지만, 월드로 '뱉어내는' 연출은
+                // 데이터상 더미는 즉시 잃지만, 월드로 '뱉어내는' 연출은
                 // 패널이 닫힌 뒤(PerformPendingDrop)로 미뤄 순서를 보장한다.
-                target.AddPersonalFiles(-amount);
-                pendingDropAmount = amount;
-                LastMessage = $"해킹 성공: 더미가 파일 {amount}개를 뱉어냈습니다!";
+                target.AddPersonalFiles(-lockSteal);
+                DummyPlayerActor.Instance.ClearCollectedFiles();
+                pendingDropAmount = total;
+                LastMessage = $"해킹 성공: 더미가 파일 {total}개를 뱉어냈습니다!";
             }
             else
             {

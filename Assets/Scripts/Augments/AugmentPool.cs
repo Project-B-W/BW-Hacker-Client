@@ -18,4 +18,25 @@ public sealed class AugmentPool : ScriptableObject
 
         return augments[Random.Range(0, augments.Count)];
     }
+
+    // 서로 다른 증강을 최대 count개까지 무작위로 뽑아 선택지로 제공한다.
+    public List<AugmentDefinition> GetChoices(int count)
+    {
+        var result = new List<AugmentDefinition>();
+        if (augments == null || augments.Count == 0)
+        {
+            return result;
+        }
+
+        var remaining = new List<AugmentDefinition>(augments);
+        int take = Mathf.Min(count, remaining.Count);
+        for (int i = 0; i < take; i++)
+        {
+            int index = Random.Range(0, remaining.Count);
+            result.Add(remaining[index]);
+            remaining.RemoveAt(index);
+        }
+
+        return result;
+    }
 }

@@ -52,14 +52,18 @@ public sealed class AugmentSystem : MonoBehaviour
             return 0;
         }
 
+        // 증강 선택 모달이 떠 있는 동안에는 새 업로드를 막아 중복 소비를 방지한다.
+        if (AugmentChoiceView.Instance != null && AugmentChoiceView.Instance.IsOpen)
+        {
+            return 0;
+        }
+
         int spent = InventorySystem.Instance.SpendClosestTo(upgradeCost);
         if (spent <= 0)
         {
             // 보유 가치가 50 미만 → 업그레이드할 수 없음.
             return 0;
         }
-
-        AugmentPool pool = category == AugmentCategory.Security ? securityPool : hackingPool;
 
         // 누적은 기록용(소비 총량). 업로드 1회당 증강 1개만 부여한다.
         if (category == AugmentCategory.Security)
@@ -71,19 +75,37 @@ public sealed class AugmentSystem : MonoBehaviour
             hackingProgress += spent;
         }
 
-        Grant(pool);
+        AugmentPool pool = category == AugmentCategory.Security ? securityPool : hackingPool;
+        var choices = pool != null ? pool.GetChoices(3) : null;
 
+        if (choices == null || choices.Count == 0)
+        {
+            return spent;
+        }
+
+        if (choices.Count == 1)
+        {
+            // 선택지가 하나뿐이면 바로 부여한다.
+            ApplyAugment(choices[0]);
+            return spent;
+        }
+
+        // 3개 선택지를 띄우고, 플레이어가 고른 증강을 적용한다.
+        EnsureChoiceView();
+        AugmentChoiceView.Instance.Open(category, choices, ApplyAugment);
         return spent;
     }
 
-    private void Grant(AugmentPool pool)
+    private static void EnsureChoiceView()
     {
-        if (pool == null)
+        if (AugmentChoiceView.Instance == null)
         {
-            return;
+            new GameObject("AugmentChoiceView").AddComponent<AugmentChoiceView>();
         }
+    }
 
-        AugmentDefinition augment = pool.GetRandom();
+    private void ApplyAugment(AugmentDefinition augment)
+    {
         if (augment == null)
         {
             return;

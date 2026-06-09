@@ -24,5 +24,21 @@ public sealed class PlayerActor : MonoBehaviour
         circleCollider.isTrigger = false;
 
         transform.localScale = new Vector3(diameter, diameter, 1f);
+
+        AttachPersonalFileBadges();
+    }
+
+    // 플레이어 머리 위에 보유 개인정보 파일 배지를 표시한다.
+    private void AttachPersonalFileBadges()
+    {
+        var badgeObject = new GameObject("PlayerPersonalFileBadges");
+        var badges = badgeObject.AddComponent<PersonalFileBadges>();
+        badges.Initialize(
+            transform,
+            () => GameManager.Instance != null && GameManager.Instance.PlayerData != null
+                ? GameManager.Instance.PlayerData.PersonalFileCount
+                : 0,
+            0.7f,
+            new Color(1f, 0.82f, 0.1f, 1f));
     }
 }

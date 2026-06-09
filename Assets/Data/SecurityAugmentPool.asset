@@ -15,3 +15,4 @@ MonoBehaviour:
   augments:
   - {fileID: 11400000, guid: bc940d32f5a3b4bec985261ce62a75a3, type: 2}
   - {fileID: 11400000, guid: e82e36b6f831d4615b7abeedefa59811, type: 2}
+  - {fileID: 11400000, guid: 47c379293bf5460e8cf6f2e2b213a82d, type: 2}

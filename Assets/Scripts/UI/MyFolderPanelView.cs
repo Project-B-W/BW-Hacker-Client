@@ -73,7 +73,10 @@ public sealed class MyFolderPanelView : MonoBehaviour
 
         statusFiles.text = $"개인정보 파일: {playerData.PersonalFileCount}    보유 파일: {playerData.InventoryFileCount}";
         statusDarkWeb.text = $"다크웹 점수: {playerData.DarkWebScore} / {gameManager.TargetDarkWebScore}";
-        statusDummy.text = $"더미 개인정보 파일: {(dummyData != null ? dummyData.PersonalFileCount : 0)}";
+        int dummyLocks = dummyData != null ? dummyData.PersonalFileCount : 0;
+        int dummyStash = DummyPlayerActor.Instance != null ? DummyPlayerActor.Instance.CollectedFiles : 0;
+        int dummyScore = dummyData != null ? dummyData.DarkWebScore : 0;
+        statusDummy.text = $"더미 자물쇠 {dummyLocks} · 수집 {dummyStash} · 다크웹 {dummyScore}";
         statusHacking.text = GetHackingStatusText();
 
         RefreshPasswordCells(playerData);

@@ -2,8 +2,8 @@ using UnityEngine;
 
 public sealed class GameManager : MonoBehaviour
 {
-    private const int InitialPlayerPersonalFileCount = 5;
-    private const int InitialDummyPersonalFileCount = 5;
+    private const int InitialPlayerPersonalFileCount = 3;
+    private const int InitialDummyPersonalFileCount = 3;
     private const int InitialDarkWebScore = 0;
 
     // 승리 목표 점수 — 인스펙터에서 임의 조정 가능.
@@ -38,16 +38,33 @@ public sealed class GameManager : MonoBehaviour
         DummyPlayerData = new PlayerData(InitialDummyPersonalFileCount, InitialDarkWebScore);
     }
 
-    public void EvaluateWinCondition()
+    private void Update()
     {
-        if (!IsPlaying || PlayerData == null)
+        EvaluateEndConditions();
+    }
+
+    // 승리: 내가 다크웹 기준치 도달, 또는 본인 제외 모든 상대(현재 더미) 탈락(자물쇠 0).
+    // 패배: 내 자물쇠가 모두 털림(탈락), 또는 상대가 먼저 기준치 도달.
+    public void EvaluateEndConditions()
+    {
+        if (!IsPlaying || PlayerData == null || DummyPlayerData == null)
         {
             return;
         }
 
-        if (PlayerData.DarkWebScore >= winDarkWebScore)
+        bool iReachedGoal = PlayerData.DarkWebScore >= winDarkWebScore;
+        bool opponentEliminated = DummyPlayerData.PersonalFileCount <= 0;
+        if (iReachedGoal || opponentEliminated)
         {
             State = GameState.Win;
+            return;
+        }
+
+        bool iAmEliminated = PlayerData.PersonalFileCount <= 0;
+        bool opponentReachedGoal = DummyPlayerData.DarkWebScore >= winDarkWebScore;
+        if (iAmEliminated || opponentReachedGoal)
+        {
+            State = GameState.Lose;
         }
     }
 }

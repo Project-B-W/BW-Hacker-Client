@@ -9,6 +9,7 @@ public static class RuntimeSpriteFactory
     private static Sprite darkWebSprite;
     private static Sprite securitySprite;
     private static Sprite hackingSprite;
+    private static Sprite lockSprite;
 
     public static Sprite GetCircleSprite()
     {
@@ -118,6 +119,35 @@ public static class RuntimeSpriteFactory
 
         hackingSprite = BuildSprite(64, "RuntimeHacking", (x, y) => PointInPolygon(x, y, BoltPolygon));
         return hackingSprite;
+    }
+
+    // 개인정보 배지용 자물쇠 스프라이트(본체 + 윗부분 고리).
+    public static Sprite GetLockSprite()
+    {
+        if (lockSprite != null)
+        {
+            return lockSprite;
+        }
+
+        lockSprite = BuildSprite(64, "RuntimeLock", IsLockPixel);
+        return lockSprite;
+    }
+
+    private static bool IsLockPixel(int x, int y)
+    {
+        bool body = x >= 16 && x <= 48 && y >= 8 && y <= 38;
+        if (body)
+        {
+            // 열쇠 구멍 노치 제거
+            bool keyhole = Vector2.Distance(new Vector2(x, y), new Vector2(32f, 26f)) <= 4f
+                           || (x >= 30 && x <= 34 && y >= 14 && y <= 26);
+            return !keyhole;
+        }
+
+        // 고리(shackle): 위쪽 반원 링.
+        float d = Vector2.Distance(new Vector2(x, y), new Vector2(32f, 38f));
+        bool shackle = y >= 38 && d <= 14f && d >= 8.5f;
+        return shackle;
     }
 
     private static Sprite BuildSprite(int size, string name, System.Func<int, int, bool> mask)

@@ -35,6 +35,8 @@ public sealed class FileSpawner : MonoBehaviour
     [SerializeField] private int maxFileCount = 10;
     [SerializeField] private Vector2 spawnMin = new Vector2(-7.5f, -3f);
     [SerializeField] private Vector2 spawnMax = new Vector2(7.5f, 3f);
+    // 화면 우측 UI(폴더 패널)가 가리는 가로 비율. 이 영역에는 파일을 생성하지 않는다.
+    [SerializeField, Range(0f, 0.6f)] private float rightUiReservedFraction = 0.25f;
     [SerializeField] private FileSpritePool spritePool;
 
     private readonly List<FileObject> spawnedFiles = new List<FileObject>();
@@ -103,11 +105,12 @@ public sealed class FileSpawner : MonoBehaviour
         RemoveMissingFiles();
 
         Vector3 localCenter = transform.InverseTransformPoint(worldCenter);
+        float maxLocalX = EffectiveMaxLocalX();
 
         for (int i = 0; i < count; i++)
         {
             Vector2 offset = Random.insideUnitCircle * radius;
-            float x = Mathf.Clamp(localCenter.x + offset.x, spawnMin.x, spawnMax.x);
+            float x = Mathf.Clamp(localCenter.x + offset.x, spawnMin.x, maxLocalX);
             float y = Mathf.Clamp(localCenter.y + offset.y, spawnMin.y, spawnMax.y);
             Vector3 target = new Vector3(x, y, 0f);
             FileObject file = SpawnFileAt(target);
@@ -153,6 +156,41 @@ public sealed class FileSpawner : MonoBehaviour
         return fileComponent;
     }
 
+    // 더미가 가장 가까운 월드 파일을 '가져갈' 수 있도록 목록에서 빼서 넘겨준다.
+    // 목록에서 제거하므로 더 이상 앰비언트 카운트나 플레이어 다운로드 대상이 아니다.
+    public FileObject TakeNearestFile(Vector3 worldPosition)
+    {
+        RemoveMissingFiles();
+
+        int bestIndex = -1;
+        float bestSqr = float.MaxValue;
+        for (int i = 0; i < spawnedFiles.Count; i++)
+        {
+            FileObject file = spawnedFiles[i];
+            if (file == null || file.IsClaimed)
+            {
+                // 플레이어가 드래그/다운로드 중인 파일은 가로채지 않는다.
+                continue;
+            }
+
+            float sqr = ((Vector2)file.transform.position - (Vector2)worldPosition).sqrMagnitude;
+            if (sqr < bestSqr)
+            {
+                bestSqr = sqr;
+                bestIndex = i;
+            }
+        }
+
+        if (bestIndex < 0)
+        {
+            return null;
+        }
+
+        FileObject nearest = spawnedFiles[bestIndex];
+        spawnedFiles.RemoveAt(bestIndex);
+        return nearest;
+    }
+
     private void RemoveMissingFiles()
     {
         for (int i = spawnedFiles.Count - 1; i >= 0; i--)
@@ -166,8 +204,24 @@ public sealed class FileSpawner : MonoBehaviour
 
     private Vector3 GetRandomSpawnPosition()
     {
-        float x = Random.Range(spawnMin.x, spawnMax.x);
+        float x = Random.Range(spawnMin.x, EffectiveMaxLocalX());
         float y = Random.Range(spawnMin.y, spawnMax.y);
         return new Vector3(x, y, 0f);
+    }
+
+    // 우측 UI 영역을 제외한 실제 스폰 가능한 오른쪽 경계(로컬 X)를 카메라 기준으로 계산한다.
+    private float EffectiveMaxLocalX()
+    {
+        Camera cam = Camera.main;
+        if (cam == null || rightUiReservedFraction <= 0f)
+        {
+            return spawnMax.x;
+        }
+
+        float allowedFraction = Mathf.Clamp01(1f - rightUiReservedFraction);
+        float depth = Mathf.Abs(cam.transform.position.z - transform.position.z);
+        Vector3 worldEdge = cam.ScreenToWorldPoint(new Vector3(cam.pixelWidth * allowedFraction, cam.pixelHeight * 0.5f, depth));
+        float localEdgeX = transform.InverseTransformPoint(worldEdge).x;
+        return Mathf.Clamp(localEdgeX, spawnMin.x, spawnMax.x);
     }
 }

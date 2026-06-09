@@ -39,7 +39,7 @@ public sealed class DarkWebSystem : MonoBehaviour
         if (score > 0)
         {
             GameManager.Instance.PlayerData.AddDarkWebScore(score);
-            GameManager.Instance.EvaluateWinCondition();
+            GameManager.Instance.EvaluateEndConditions();
         }
 
         return score;

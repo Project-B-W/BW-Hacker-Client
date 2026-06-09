@@ -16,6 +16,14 @@ public sealed class FileObject : MonoBehaviour
 
     public CollectedFile File { get; private set; }
 
+    // 플레이어가 드래그/다운로드 중인 파일은 점유됨으로 표시해 더미가 가로채지 못하게 한다.
+    public bool IsClaimed { get; private set; }
+
+    public void SetClaimed(bool claimed)
+    {
+        IsClaimed = claimed;
+    }
+
     // sprite가 주어지면 그것을, 없으면 임시 파일 스프라이트를 사용한다.
     public void Initialize(CollectedFile file, Sprite sprite = null)
     {
