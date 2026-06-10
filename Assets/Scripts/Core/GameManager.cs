@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 public sealed class GameManager : MonoBehaviour
@@ -29,6 +30,10 @@ public sealed class GameManager : MonoBehaviour
 
     private bool winSentToServer;
 
+    // 실제로 참여한 상대 슬롯 / 탈락한 슬롯 (빈 슬롯 폴더와 구분)
+    private readonly HashSet<int> activeOpponentSlots = new HashSet<int>();
+    private readonly HashSet<int> eliminatedSlots = new HashSet<int>();
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -53,6 +58,7 @@ public sealed class GameManager : MonoBehaviour
         {
             sc.OnLose += HandleServerLose;
             sc.OnPlayerEliminated += HandlePlayerEliminated;
+            sc.OnPlayerInfo += HandlePlayerInfo;
         }
 
         // 내 플레이어 오브젝트를 슬롯 위치로 이동
@@ -105,23 +111,24 @@ public sealed class GameManager : MonoBehaviour
             return; // 이미 씬에 존재하면 중복 생성하지 않는다.
         }
 
-        // (타입, 에셋경로, 틴트색) 순서로 좌→중→우 배치
-        var configs = new (SystemObjectType type, string assetPath, Color tint)[]
+        // BW_icon_list2 스프라이트 시트에서 서브 스프라이트를 사용한다.
+        const string iconSheet = "Assets/ICON_image/BW_icon_list2.png";
+        var configs = new (SystemObjectType type, string sheetPath, string spriteName, Color tint)[]
         {
-            (SystemObjectType.Security, "Assets/ICON_image/Security_Encrypted.png",  Color.white),
-            (SystemObjectType.DarkWeb,  "Assets/ICON_image/DarkWeb_Anonymous.png",   Color.white),
-            (SystemObjectType.Hacking,  "Assets/ICON_image/Hacking_DataBreach.png",  Color.white),
+            (SystemObjectType.Security, iconSheet, "BW_icon_list2_1",  Color.white), // ENCRYPTED
+            (SystemObjectType.DarkWeb,  iconSheet, "BW_icon_list2_0",  Color.white), // ANONYMOUS
+            (SystemObjectType.Hacking,  iconSheet, "BW_icon_list2_39", Color.white), // DATA BREACH
         };
 
         float spacing = 2.2f;
-        float startX  = -(spacing * (configs.Length - 1) * 0.5f);
+        float startX  = -(spacing * (configs.Length - 1) * 0.5f) - 0.9f;
         float y       = -4.2f;
 
         for (int i = 0; i < configs.Length; i++)
         {
-            var (type, assetPath, tint) = configs[i];
+            var (type, sheetPath, spriteName, tint) = configs[i];
 
-            Sprite sprite = LoadSprite(assetPath);
+            Sprite sprite = LoadSpriteFromSheet(sheetPath, spriteName);
 
             var go = new GameObject(type.ToString());
             var sr = go.AddComponent<SpriteRenderer>();
@@ -133,30 +140,35 @@ public sealed class GameManager : MonoBehaviour
             so.SetType(type, sprite);
 
             go.transform.position   = new Vector3(startX + i * spacing, y, 0f);
-            go.transform.localScale = new Vector3(0.7f, 0.7f, 1f);
+            go.transform.localScale = new Vector3(0.55f, 0.55f, 1f);
         }
     }
 
-    private static Sprite LoadSprite(string assetPath)
+    private static Sprite LoadSpriteFromSheet(string sheetAssetPath, string spriteName)
     {
 #if UNITY_EDITOR
-        // 에디터에서는 AssetDatabase로 직접 로드한다.
-        // 서브 에셋(Sprite)이 있으면 그것을, 없으면 텍스처에서 스프라이트를 생성한다.
-        UnityEngine.Object[] assets = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(assetPath);
+        UnityEngine.Object[] assets = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(sheetAssetPath);
         foreach (UnityEngine.Object asset in assets)
         {
-            if (asset is Sprite sp)
+            if (asset is Sprite sp && sp.name == spriteName)
+            {
+                return sp;
+            }
+        }
+#endif
+
+        // 빌드: Resources에 넣은 스프라이트 시트에서 서브 스프라이트를 찾는다.
+        string sheetResourceName = Path.GetFileNameWithoutExtension(sheetAssetPath);
+        Sprite[] sprites = Resources.LoadAll<Sprite>($"ICON_image/{sheetResourceName}");
+        foreach (Sprite sp in sprites)
+        {
+            if (sp.name == spriteName)
             {
                 return sp;
             }
         }
 
-        Texture2D tex = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
-        if (tex != null)
-        {
-            return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
-        }
-#endif
+        Debug.LogWarning($"[GameManager] 스프라이트 로드 실패: {sheetResourceName}/{spriteName}");
         return null;
     }
 
@@ -167,6 +179,7 @@ public sealed class GameManager : MonoBehaviour
         {
             sc.OnLose -= HandleServerLose;
             sc.OnPlayerEliminated -= HandlePlayerEliminated;
+            sc.OnPlayerInfo -= HandlePlayerInfo;
         }
     }
 
@@ -250,6 +263,15 @@ public sealed class GameManager : MonoBehaviour
         SetLose();
     }
 
+    // S_PLAYER_INFO: 커서 동기화 수신 — 해당 슬롯에 실제 플레이어가 있음을 기록
+    private void HandlePlayerInfo(PlayerInfoData data)
+    {
+        if (data.PlayerSlot != MySlot)
+        {
+            activeOpponentSlots.Add(data.PlayerSlot);
+        }
+    }
+
     // S_PLAYER_ELIMINATED (163): 특정 슬롯 플레이어가 탈락 — 전원에게 브로드캐스트
     private void HandlePlayerEliminated(PlayerEliminatedData data)
     {
@@ -258,17 +280,40 @@ public sealed class GameManager : MonoBehaviour
 
         if (slot == MySlot)
         {
-            // 내가 탈락
             SetLose();
             return;
         }
 
-        // 원격 플레이어 탈락: 폴더 페이드아웃 후 제거
+        activeOpponentSlots.Add(slot);
+        eliminatedSlots.Add(slot);
+
         if (remotePlayers.TryGetValue(slot, out RemotePlayerActor actor))
         {
             remotePlayers.Remove(slot);
             actor.PlayEliminated();
         }
+
+        TryWinIfLastPlayerStanding();
+    }
+
+    // 참여 중이던 모든 상대가 탈락했으면 승리
+    private void TryWinIfLastPlayerStanding()
+    {
+        if (!IsPlaying || activeOpponentSlots.Count == 0)
+        {
+            return;
+        }
+
+        foreach (int opponentSlot in activeOpponentSlots)
+        {
+            if (!eliminatedSlots.Contains(opponentSlot))
+            {
+                return;
+            }
+        }
+
+        Debug.Log("[GameManager] 마지막 생존자 — 승리");
+        SetWin();
     }
 
     private void SetWin()

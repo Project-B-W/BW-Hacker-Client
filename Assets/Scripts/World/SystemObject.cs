@@ -48,10 +48,9 @@ public sealed class SystemObject : MonoBehaviour
     private void Start()
     {
         // SetType()은 AddComponent 직후에 호출되므로 customSprite/systemType 모두 Start에서 사용 가능.
-        if (customSprite != null)
-        {
-            spriteRenderer.sprite = customSprite;
-        }
+        spriteRenderer.sprite = customSprite != null
+            ? customSprite
+            : GetFallbackSprite(systemType);
         baseColor = spriteRenderer.color;
         homePosition = transform.localPosition;
         CreateLabel();
@@ -147,6 +146,19 @@ public sealed class SystemObject : MonoBehaviour
                     AugmentSystem.Instance.UploadToSystem(AugmentCategory.Hacking);
                 }
                 break;
+        }
+    }
+
+    private static Sprite GetFallbackSprite(SystemObjectType type)
+    {
+        switch (type)
+        {
+            case SystemObjectType.Security:
+                return RuntimeSpriteFactory.GetSecuritySprite();
+            case SystemObjectType.Hacking:
+                return RuntimeSpriteFactory.GetHackingSprite();
+            default:
+                return RuntimeSpriteFactory.GetDarkWebSprite();
         }
     }
 
