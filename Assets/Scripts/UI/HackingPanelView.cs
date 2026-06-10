@@ -189,17 +189,41 @@ public sealed class HackingPanelView : MonoBehaviour
             return;
         }
 
-        // 쿨타임 중에는 제출이 막힌다 — 패널을 좌우로 흔들어 '지금은 안 됨'을 표현한다.
         if (HackingSystem.Instance.IsOnCooldown)
         {
             PlayCooldownShake();
             return;
         }
 
-        bool success = HackingSystem.Instance.SubmitAttempt(input);
+        if (HackingSystem.Instance.IsWaitingServerResponse)
+        {
+            return;
+        }
+
+        bool localSuccess = HackingSystem.Instance.SubmitAttempt(input);
+        // 스텁(로컬) 모드에서는 SubmitAttempt가 성공/실패를 즉시 반환한다.
+        if (localSuccess)
+        {
+            PlaySuccessClose();
+        }
+        // 서버 모드에서는 결과가 HackingSystem 콜백에서 ShowResultThenClose를 호출한다.
+    }
+
+    // 서버 응답 수신 후 HackingSystem이 호출 — 성공/실패에 따라 패널을 닫는다.
+    public void ShowResultThenClose()
+    {
+        if (!IsOpen) return;
+
+        string[] results = HackingSystem.Instance?.LastResults;
+        bool success = results != null && System.Array.TrueForAll(results, r => r == "Hit");
+
         if (success)
         {
             PlaySuccessClose();
+        }
+        else
+        {
+            PlayCooldownShake();
         }
     }
 

@@ -14,6 +14,7 @@ public enum SystemObjectType
 public sealed class SystemObject : MonoBehaviour
 {
     [SerializeField] private SystemObjectType systemType = SystemObjectType.DarkWeb;
+    [SerializeField] private Sprite customSprite;
 
     private SpriteRenderer spriteRenderer;
     private TextMeshPro label;
@@ -22,24 +23,39 @@ public sealed class SystemObject : MonoBehaviour
     private Vector3 homePosition;
     private bool interactable = true;
 
+
     // 보안/해킹만 업그레이드 비용(보유 가치 50)이 필요하다. 다크웹은 항상 활성.
     private bool RequiresUpgradeFunds =>
         systemType == SystemObjectType.Security || systemType == SystemObjectType.Hacking;
 
+    // 코드에서 동적으로 생성할 때 타입과 스프라이트를 지정한다.
+    public void SetType(SystemObjectType type, Sprite sprite = null)
+    {
+        systemType = type;
+        customSprite = sprite;
+    }
+
     private void Awake()
     {
-        // 스프라이트/색/스케일은 에디터에서 직접 지정한다(런타임 자동 주입/강제 스케일 제거).
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sortingOrder = 15;
-        baseColor = spriteRenderer.color;
-        homePosition = transform.localPosition;
 
         BoxCollider2D boxCollider = GetComponent<BoxCollider2D>();
         boxCollider.isTrigger = false;
-        // 콜라이더가 (0,0)이면 클릭이 안 되므로 클릭 판정용으로 보장.
         boxCollider.size = Vector2.one;
+    }
 
+    private void Start()
+    {
+        // SetType()은 AddComponent 직후에 호출되므로 customSprite/systemType 모두 Start에서 사용 가능.
+        if (customSprite != null)
+        {
+            spriteRenderer.sprite = customSprite;
+        }
+        baseColor = spriteRenderer.color;
+        homePosition = transform.localPosition;
         CreateLabel();
+
     }
 
     private void Update()

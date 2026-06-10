@@ -8,13 +8,10 @@ public sealed class DownloadSystem : MonoBehaviour
 
     public static DownloadSystem Instance { get; private set; }
 
-    // 증강으로 조정되는 런타임 값(작을수록 빠름).
     private float downloadSecondsPerSize;
 
     public bool IsDownloading { get; private set; }
-
     public float Progress { get; private set; }
-
     public CollectedFile CurrentFile { get; private set; }
 
     private FileObject currentFileObject;
@@ -31,7 +28,26 @@ public sealed class DownloadSystem : MonoBehaviour
         downloadSecondsPerSize = baseDownloadSecondsPerSize;
     }
 
-    // === 증강 효과 훅 === multiplier < 1 이면 다운로드가 빨라진다.
+    private void Start()
+    {
+        IServerClient sc = ServerClient.Current;
+        if (sc != null)
+        {
+            sc.OnGetFileSuccess += HandleGetFileSuccess;
+            sc.OnGetFileFail    += HandleGetFileFail;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        IServerClient sc = ServerClient.Current;
+        if (sc != null)
+        {
+            sc.OnGetFileSuccess -= HandleGetFileSuccess;
+            sc.OnGetFileFail    -= HandleGetFileFail;
+        }
+    }
+
     public void ApplySpeedMultiplier(float multiplier)
     {
         downloadSecondsPerSize = Mathf.Max(minDownloadSecondsPerSize, downloadSecondsPerSize * multiplier);
@@ -48,10 +64,78 @@ public sealed class DownloadSystem : MonoBehaviour
             return false;
         }
 
+        // 스텁 모드: 서버 없이 즉시 로컬 다운로드.
+        if (ServerClient.Current is StubServerClient)
+        {
+            currentFileObject = fileObject;
+            CurrentFile = fileObject.File;
+            StartCoroutine(DownloadRoutine());
+            return true;
+        }
+
+        // 서버 연동 모드: C_GET_FILE 전송 후 서버 응답 대기.
         currentFileObject = fileObject;
         CurrentFile = fileObject.File;
-        StartCoroutine(DownloadRoutine());
+        IsDownloading = true;
+        Progress = 0f;
+        fileObject.gameObject.SetActive(false);
+
+        byte[] payload = PacketSerializer.BuildGetFile(fileObject.ServerId);
+        ServerClient.Current.SendPacket(PacketType.C_GET_FILE, payload);
         return true;
+    }
+
+    private void HandleGetFileSuccess(GetFileSuccessData data)
+    {
+        if (currentFileObject == null)
+        {
+            return;
+        }
+
+        if (currentFileObject.ServerId != 0 && currentFileObject.ServerId != data.FileId)
+        {
+            return;
+        }
+
+        StartCoroutine(DownloadRoutine());
+    }
+
+    private void HandleGetFileFail(GetFileFailData data)
+    {
+        if (currentFileObject == null)
+        {
+            return;
+        }
+
+        if (currentFileObject.ServerId != 0 && currentFileObject.ServerId != data.FileId)
+        {
+            return;
+        }
+
+        FileObject fo = currentFileObject;
+        int takenBySlot = (int)data.OwnerUserId;
+
+        currentFileObject = null;
+        CurrentFile = null;
+        Progress = 0f;
+        IsDownloading = false;
+
+        // 선점한 플레이어 폴더로 흡수 모션 재생.
+        fo.gameObject.SetActive(true);
+        fo.SetClaimed(false);
+
+        RemotePlayerActor actor = GameManager.Instance != null
+            ? GameManager.Instance.RemotePlayers.TryGetValue(takenBySlot, out RemotePlayerActor a) ? a : null
+            : null;
+
+        if (actor != null)
+        {
+            actor.AnimateFileAbsorb(fo);
+        }
+        else
+        {
+            Destroy(fo.gameObject);
+        }
     }
 
     private IEnumerator DownloadRoutine()
@@ -81,6 +165,11 @@ public sealed class DownloadSystem : MonoBehaviour
 
         if (currentFileObject != null)
         {
+            if (currentFileObject.ServerId != 0)
+            {
+                FileSpawner.Instance?.UnregisterFile(currentFileObject.ServerId);
+            }
+
             Destroy(currentFileObject.gameObject);
         }
 

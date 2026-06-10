@@ -1,6 +1,6 @@
 /// <summary>
-/// 현재 사용할 <see cref="IServerClient"/> 제공자. 기본은 로컬 스텁이며,
-/// 실제 서버 클라이언트가 생기면 <see cref="Current"/>에 주입해 교체한다.
+/// 현재 사용할 <see cref="IServerClient"/> 제공자.
+/// 기본은 UDP 서버 클라이언트이며, 오프라인 테스트 시 <see cref="StubServerClient"/>로 교체할 수 있다.
 /// </summary>
 public static class ServerClient
 {
@@ -12,7 +12,7 @@ public static class ServerClient
         {
             if (current == null)
             {
-                current = new StubServerClient();
+                current = new UdpServerClient();
             }
 
             return current;

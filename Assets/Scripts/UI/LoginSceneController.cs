@@ -13,13 +13,19 @@ public sealed class LoginSceneController : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "GameScene";
     [SerializeField] private int nicknameMaxLength = 16;
-    [SerializeField] private float waitingSeconds = 3f;
+    [SerializeField] private string serverHost = UdpGameClient.DefaultHost;
+    [SerializeField] private ushort serverPort = UdpGameClient.DefaultPort;
     [SerializeField] private int roomSize = 4;
+
+    private const float HeartbeatInterval = 0.03f; // 30ms, C_CURSOR 겸용
 
     private TMP_InputField nicknameInput;
     private Button connectButton;
     private TextMeshProUGUI statusText;
     private bool connecting;
+    private bool waitingForMatch;
+    private IServerClient serverClient;
+    private float heartbeatElapsed;
 
     private void Start()
     {
@@ -54,6 +60,35 @@ public sealed class LoginSceneController : MonoBehaviour
         {
             nicknameInput.text = GameSession.Nickname;
         }
+
+        serverClient = ServerClient.Current;
+    }
+
+    private void Update()
+    {
+        // 대기방에서도 C_CURSOR(heartbeat)를 서버에 보내 세션이 타임아웃되지 않게 한다.
+        if (!waitingForMatch || serverClient == null || serverClient is StubServerClient)
+        {
+            return;
+        }
+
+        heartbeatElapsed += Time.unscaledDeltaTime;
+        if (heartbeatElapsed < HeartbeatInterval)
+        {
+            return;
+        }
+
+        heartbeatElapsed = 0f;
+        byte[] payload = PacketSerializer.BuildCursor(0f, 0f);
+        serverClient.SendPacket(PacketType.C_CURSOR, payload);
+    }
+
+    private void OnDestroy()
+    {
+        if (serverClient != null && waitingForMatch)
+        {
+            serverClient.OnMatchSuccess -= HandleMatchSuccess;
+        }
     }
 
     private void OnConnect()
@@ -74,13 +109,21 @@ public sealed class LoginSceneController : MonoBehaviour
         connectButton.interactable = false;
         statusText.text = "접속 중...";
 
-        ServerClient.Current.Connect(new ConnectRequest { Nickname = nickname }, result =>
+        GameSession.ClearMatch();
+        serverClient.Connect(new ConnectRequest
+        {
+            Nickname = nickname,
+            Host = serverHost,
+            Port = serverPort,
+        }, result =>
         {
             if (result != null && result.Success)
             {
                 GameSession.Nickname = nickname;
-                // 바로 입장하지 않고 대기방 → 카운트다운 후 게임 시작.
-                StartCoroutine(LobbyThenStart());
+                GameSession.UserId = serverClient.UserId;
+                waitingForMatch = true;
+                serverClient.OnMatchSuccess += HandleMatchSuccess;
+                StartCoroutine(WaitForMatchLobby());
                 return;
             }
 
@@ -90,9 +133,21 @@ public sealed class LoginSceneController : MonoBehaviour
         });
     }
 
-    // 대기방: 플레이어가 차오르는 연출 → 방 가득참 → 3..2..1 카운트다운 → 본게임 로드.
-    // 서버가 없으므로 인원 충원은 로컬에서 시간 경과로 시뮬레이션한다.
-    private IEnumerator LobbyThenStart()
+    private void HandleMatchSuccess(MatchSuccessData match)
+    {
+        if (!waitingForMatch || match == null)
+        {
+            return;
+        }
+
+        waitingForMatch = false;
+        serverClient.OnMatchSuccess -= HandleMatchSuccess;
+        GameSession.ApplyMatch(serverClient.UserId, match);
+        StartCoroutine(CountdownThenStart());
+    }
+
+    // 서버 S_MATCH_SUCCESS(152)를 받을 때까지 대기한다.
+    private IEnumerator WaitForMatchLobby()
     {
         RectTransform root = UiRoot.Root;
 
@@ -107,33 +162,57 @@ public sealed class LoginSceneController : MonoBehaviour
 
         TextMeshProUGUI status = UiFactory.Text(overlay.rectTransform, "LobbyStatus", 34f, new Color(0.85f, 0.85f, 0.92f, 1f), TextAlignmentOptions.Center);
         UiFactory.Place(status.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, 96f), new Vector2(900f, 56f));
-
-        TextMeshProUGUI counter = UiFactory.Text(overlay.rectTransform, "LobbyCountdown", 140f, Color.white, TextAlignmentOptions.Center);
-        UiFactory.Place(counter.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, -40f), new Vector2(400f, 200f));
-        counter.fontStyle = FontStyles.Bold;
-        counter.text = string.Empty;
+        status.text = "플레이어 매칭 중...";
 
         TextMeshProUGUI sub = UiFactory.Text(overlay.rectTransform, "LobbySub", 26f, new Color(0.6f, 0.65f, 0.72f, 1f), TextAlignmentOptions.Center);
         UiFactory.Place(sub.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, -170f), new Vector2(900f, 44f));
+        sub.text = $"최대 {roomSize}인 매치 · 서버 {serverHost}:{serverPort}";
 
-        // 1) 인원 충원 대기
-        status.text = "플레이어 대기중...";
-        sub.text = $"1 / {roomSize} 접속";
-        float perPlayer = roomSize > 1 ? waitingSeconds / roomSize : waitingSeconds;
-        for (int joined = 2; joined <= roomSize; joined++)
+        while (waitingForMatch)
         {
-            yield return new WaitForSeconds(perPlayer);
-            sub.text = $"{joined} / {roomSize} 접속";
+            yield return null;
+        }
+    }
+
+    private IEnumerator CountdownThenStart()
+    {
+        RectTransform root = UiRoot.Root;
+        Transform overlay = root.Find("LobbyOverlay");
+        if (overlay == null)
+        {
+            SceneManager.LoadScene(gameSceneName);
+            yield break;
         }
 
-        // 2) 방 가득참
-        yield return new WaitForSeconds(0.6f);
-        status.text = "방이 가득 찼습니다!";
-        sub.text = "곧 게임을 시작합니다";
+        TextMeshProUGUI status = overlay.Find("LobbyStatus")?.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI counter = overlay.Find("LobbyCountdown")?.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI sub = overlay.Find("LobbySub")?.GetComponent<TextMeshProUGUI>();
+
+        if (counter == null)
+        {
+            RectTransform overlayRect = overlay as RectTransform ?? overlay.GetComponent<RectTransform>();
+            counter = UiFactory.Text(overlayRect, "LobbyCountdown", 140f, Color.white, TextAlignmentOptions.Center);
+            UiFactory.Place(counter.rectTransform, UiFactory.Center, UiFactory.Center, new Vector2(0f, -40f), new Vector2(400f, 200f));
+            counter.fontStyle = FontStyles.Bold;
+        }
+
+        if (status != null)
+        {
+            status.text = "매칭 완료!";
+        }
+
+        if (sub != null)
+        {
+            sub.text = "곧 게임을 시작합니다";
+        }
+
         yield return new WaitForSeconds(0.8f);
 
-        // 3) 카운트다운
-        status.text = "게임 시작";
+        if (status != null)
+        {
+            status.text = "게임 시작";
+        }
+
         for (int n = 3; n >= 1; n--)
         {
             counter.text = n.ToString();
@@ -147,9 +226,12 @@ public sealed class LoginSceneController : MonoBehaviour
         counter.rectTransform.localScale = Vector3.one * 0.6f;
         counter.rectTransform.DOScale(1f, 0.35f).SetEase(Ease.OutBack);
         counter.text = "시작!";
-        sub.text = string.Empty;
-        yield return new WaitForSeconds(0.6f);
+        if (sub != null)
+        {
+            sub.text = string.Empty;
+        }
 
+        yield return new WaitForSeconds(0.6f);
         SceneManager.LoadScene(gameSceneName);
     }
 

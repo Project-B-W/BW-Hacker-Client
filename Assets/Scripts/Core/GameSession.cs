@@ -4,4 +4,24 @@
 public static class GameSession
 {
     public static string Nickname = string.Empty;
+    public static ulong UserId;
+    public static uint RoomId;
+    public static byte PlayerSlot;
+    public static bool[] ServerPassword;
+
+    public static void ClearMatch()
+    {
+        UserId = 0;
+        RoomId = 0;
+        PlayerSlot = 0;
+        ServerPassword = null;
+    }
+
+    public static void ApplyMatch(ulong userId, MatchSuccessData match)
+    {
+        UserId = userId;
+        RoomId = match.RoomId;
+        PlayerSlot = match.PlayerSlot;
+        ServerPassword = match.Password;
+    }
 }

@@ -40,7 +40,9 @@ public sealed class FileSpawner : MonoBehaviour
     [SerializeField] private FileSpritePool spritePool;
 
     private readonly List<FileObject> spawnedFiles = new List<FileObject>();
+    private readonly Dictionary<uint, FileObject> fileById = new Dictionary<uint, FileObject>();
     private float elapsedSeconds;
+    private uint localFileIdCounter = 0;
 
     public static FileSpawner Instance { get; private set; }
 
@@ -55,12 +57,86 @@ public sealed class FileSpawner : MonoBehaviour
         Instance = this;
     }
 
+    private void Start()
+    {
+        IServerClient sc = ServerClient.Current;
+        if (sc != null)
+        {
+            sc.OnFileInfo += HandleServerFileInfo;
+            sc.OnOtherPlayerGetFile += HandleOtherPlayerGetFile;
+        }
+    }
+
     private void OnDestroy()
     {
+        IServerClient sc = ServerClient.Current;
+        if (sc != null)
+        {
+            sc.OnFileInfo -= HandleServerFileInfo;
+            sc.OnOtherPlayerGetFile -= HandleOtherPlayerGetFile;
+        }
+
         if (Instance == this)
         {
             Instance = null;
         }
+    }
+
+    // 서버에서 S_FILE_INFO(154)를 받으면 해당 ID로 파일을 스폰한다.
+    private void HandleServerFileInfo(FileInfoData data)
+    {
+        RemoveMissingFiles();
+
+        if (spawnedFiles.Count >= maxFileCount || fileById.ContainsKey(data.FileId))
+        {
+            return;
+        }
+
+        SpawnServerFile(data.FileId, data.FileSize, data.FileValue);
+    }
+
+    // 다른 플레이어가 파일을 가져갔으면 해당 플레이어 쪽으로 흡수 모션을 재생한 뒤 제거한다.
+    private void HandleOtherPlayerGetFile(OtherPlayerGetFileData data)
+    {
+        if (!fileById.TryGetValue(data.FileId, out FileObject fo) || fo == null)
+        {
+            return;
+        }
+
+        fileById.Remove(data.FileId);
+        spawnedFiles.Remove(fo);
+
+        // userId는 playerSlot. 내 슬롯이면 DownloadSystem이 이미 처리 중이므로 무시.
+        if ((int)data.UserId == GameSession.PlayerSlot)
+        {
+            return;
+        }
+
+        // userId는 실제로 playerSlot(1~4).
+        // 내 슬롯이면 이미 위에서 처리됐으므로 여기선 RemotePlayerActor를 슬롯으로 찾는다.
+        int slot = (int)data.UserId;
+        RemotePlayerActor actor = FindRemoteActorBySlot(slot);
+        if (actor != null)
+        {
+            // 흡수가 완료되는 시점에 원격 플레이어 인벤토리에 파일 데이터 추가
+            CollectedFile fileData = fo.File;
+            actor.AnimateFileAbsorb(fo, () => actor.Data?.AddFile(fileData));
+        }
+        else
+        {
+            Destroy(fo.gameObject);
+        }
+    }
+
+    private static RemotePlayerActor FindRemoteActorBySlot(int slot)
+    {
+        if (GameManager.Instance == null)
+        {
+            return null;
+        }
+
+        GameManager.Instance.RemotePlayers.TryGetValue(slot, out RemotePlayerActor actor);
+        return actor;
     }
 
     private void Update()
@@ -70,18 +146,19 @@ public sealed class FileSpawner : MonoBehaviour
             return;
         }
 
+        // 서버 연결 여부와 무관하게 로컬 자동 스폰으로 빈 자리를 채운다.
+        // 실제 서버가 S_FILE_INFO를 보내면 HandleServerFileInfo에서 추가 스폰되고,
+        // 이미 maxFileCount에 도달한 경우 TrySpawnLocalFile이 아무 일도 하지 않으므로 중복 없음.
         elapsedSeconds += Time.deltaTime;
 
-        if (elapsedSeconds < spawnIntervalSeconds)
+        if (elapsedSeconds >= spawnIntervalSeconds)
         {
-            return;
+            elapsedSeconds = 0f;
+            TrySpawnLocalFile();
         }
-
-        elapsedSeconds = 0f;
-        TrySpawnFile();
     }
 
-    private void TrySpawnFile()
+    private void TrySpawnLocalFile()
     {
         RemoveMissingFiles();
 
@@ -118,6 +195,45 @@ public sealed class FileSpawner : MonoBehaviour
         }
     }
 
+    // 인벤토리 파일 데이터를 그대로 살려서 월드에 흩뿌린다 (해킹 피격 시 사용).
+    public void SpawnInventoryFilesAround(Vector3 worldCenter, System.Collections.Generic.IReadOnlyList<CollectedFile> files, float radius = 1.5f)
+    {
+        if (files == null || files.Count == 0) return;
+
+        RemoveMissingFiles();
+
+        Vector3 localCenter = transform.InverseTransformPoint(worldCenter);
+        float maxLocalX = EffectiveMaxLocalX();
+
+        for (int i = 0; i < files.Count; i++)
+        {
+            Vector2 offset = Random.insideUnitCircle * radius;
+            float x = Mathf.Clamp(localCenter.x + offset.x, spawnMin.x, maxLocalX);
+            float y = Mathf.Clamp(localCenter.y + offset.y, spawnMin.y, spawnMax.y);
+            Vector3 target = new Vector3(x, y, 0f);
+            FileObject file = SpawnFileWithData(target, files[i]);
+            AnimateBurst(file.transform, localCenter, target, i);
+        }
+    }
+
+    // CollectedFile 데이터를 지정해 파일 오브젝트를 스폰한다.
+    private FileObject SpawnFileWithData(Vector3 localPosition, CollectedFile data)
+    {
+        uint fileId = ++localFileIdCounter;
+
+        var fileObject = new GameObject($"File_{fileId}");
+        fileObject.transform.SetParent(transform, false);
+        fileObject.transform.localPosition = localPosition;
+
+        Sprite sprite = spritePool != null ? spritePool.GetRandom() : null;
+        FileObject fileComponent = fileObject.AddComponent<FileObject>();
+        fileComponent.Initialize(data, sprite, fileId);
+
+        spawnedFiles.Add(fileComponent);
+        fileById[fileId] = fileComponent;
+        return fileComponent;
+    }
+
     // 더미 중심에서 목표 지점으로 튀어나오는 연출: 0 → 본래 크기로 팝(OutBack),
     // 살짝 오버슈트하며 이동(OutBack), 한 바퀴 회전 후 정렬. 인덱스마다 살짝 지연해 폭발하듯 퍼진다.
     private static void AnimateBurst(Transform target, Vector3 fromLocal, Vector3 toLocal, int index)
@@ -135,25 +251,65 @@ public sealed class FileSpawner : MonoBehaviour
             .SetEase(Ease.OutCubic);
     }
 
+    // 서버 발행 파일 스폰 (fileId 기반, 이후 선점 처리에 사용)
+    private FileObject SpawnServerFile(uint fileId, byte fileSize, ushort fileValue)
+    {
+        string fileName = FileNames[Random.Range(0, FileNames.Length)];
+        string risk = Risks[Random.Range(0, Risks.Length)];
+        var file = new CollectedFile(fileName, risk, fileValue, fileSize);
+
+        Vector3 pos = GetRandomSpawnPosition();
+        var fileObject = new GameObject($"File_{fileId}");
+        fileObject.transform.SetParent(transform, false);
+        fileObject.transform.localPosition = pos;
+
+        Sprite sprite = spritePool != null ? spritePool.GetRandom() : null;
+        FileObject fileComponent = fileObject.AddComponent<FileObject>();
+        fileComponent.Initialize(file, sprite, fileId);
+
+        spawnedFiles.Add(fileComponent);
+        fileById[fileId] = fileComponent;
+        return fileComponent;
+    }
+
     private FileObject SpawnFileAt(Vector3 localPosition)
     {
+        uint fileId = ++localFileIdCounter;
+
         int value = Random.Range(MinFileValue, MaxFileValue + 1);
         int size = Random.Range(MinFileSize, MaxFileSize + 1);
         string fileName = FileNames[Random.Range(0, FileNames.Length)];
         string risk = Risks[Random.Range(0, Risks.Length)];
         var file = new CollectedFile(fileName, risk, value, size);
 
-        var fileObject = new GameObject("File");
+        var fileObject = new GameObject($"File_{fileId}");
         fileObject.transform.SetParent(transform, false);
         fileObject.transform.localPosition = localPosition;
 
         Sprite sprite = spritePool != null ? spritePool.GetRandom() : null;
 
         FileObject fileComponent = fileObject.AddComponent<FileObject>();
-        fileComponent.Initialize(file, sprite);
+        fileComponent.Initialize(file, sprite, fileId);
 
         spawnedFiles.Add(fileComponent);
+        fileById[fileId] = fileComponent;
         return fileComponent;
+    }
+
+    // fileId로 파일 오브젝트를 찾는다 (선점 결과 수신 시 사용).
+    public FileObject FindById(uint fileId)
+    {
+        fileById.TryGetValue(fileId, out FileObject fo);
+        return fo;
+    }
+
+    // 다운로드 완료 후 서버 파일 레지스트리에서도 제거한다.
+    public void UnregisterFile(uint fileId)
+    {
+        if (fileById.ContainsKey(fileId))
+        {
+            fileById.Remove(fileId);
+        }
     }
 
     // 더미가 가장 가까운 월드 파일을 '가져갈' 수 있도록 목록에서 빼서 넘겨준다.

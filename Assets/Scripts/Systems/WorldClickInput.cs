@@ -83,9 +83,9 @@ public sealed class WorldClickInput : MonoBehaviour
 
         for (int i = 0; i < hits.Length; i++)
         {
-            if (hits[i].TryGetComponent(out DummyPlayerActor dummyPlayerActor))
+            if (hits[i].TryGetComponent(out RemotePlayerActor remotePlayer))
             {
-                dummyPlayerActor.HandleClick();
+                remotePlayer.HandleClick();
                 return;
             }
         }

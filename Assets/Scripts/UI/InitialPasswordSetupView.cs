@@ -32,6 +32,19 @@ public sealed class InitialPasswordSetupView : MonoBehaviour
     private void Start()
     {
         Build();
+
+        if (GameSession.ServerPassword != null)
+        {
+            if (GameManager.Instance != null && GameManager.Instance.PlayerData != null)
+            {
+                GameManager.Instance.PlayerData.SetPassword(GameSession.ServerPassword);
+            }
+
+            IsOpen = false;
+            modalRoot.SetActive(false);
+            return;
+        }
+
         Open();
     }
 

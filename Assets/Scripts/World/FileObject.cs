@@ -16,6 +16,9 @@ public sealed class FileObject : MonoBehaviour
 
     public CollectedFile File { get; private set; }
 
+    // 서버가 발행한 파일 ID. 서버 없이 로컬 스폰된 파일은 0.
+    public uint ServerId { get; private set; }
+
     // 플레이어가 드래그/다운로드 중인 파일은 점유됨으로 표시해 더미가 가로채지 못하게 한다.
     public bool IsClaimed { get; private set; }
 
@@ -25,10 +28,13 @@ public sealed class FileObject : MonoBehaviour
     }
 
     // sprite가 주어지면 그것을, 없으면 임시 파일 스프라이트를 사용한다.
-    public void Initialize(CollectedFile file, Sprite sprite = null)
+    public void Initialize(CollectedFile file, Sprite sprite = null, uint serverId = 0)
     {
         File = file;
-        gameObject.name = $"File_{file.FileName}_Value{file.Value}_Size{file.Size}_Risk{file.Risk}";
+        ServerId = serverId;
+        gameObject.name = serverId != 0
+            ? $"File_{serverId}_{file.FileName}"
+            : $"File_{file.FileName}_Value{file.Value}_Size{file.Size}_Risk{file.Risk}";
 
         if (spriteRenderer != null)
         {

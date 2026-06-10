@@ -21,7 +21,6 @@ public sealed class MyFolderPanelView : MonoBehaviour
 
     private TextMeshProUGUI statusFiles;
     private TextMeshProUGUI statusDarkWeb;
-    private TextMeshProUGUI statusDummy;
     private TextMeshProUGUI statusHacking;
     private TextMeshProUGUI totalsLabel;
     private RectTransform fileContent;
@@ -43,21 +42,20 @@ public sealed class MyFolderPanelView : MonoBehaviour
 
         statusFiles = StatusLine(p, -52f);
         statusDarkWeb = StatusLine(p, -80f);
-        statusDummy = StatusLine(p, -108f);
-        statusHacking = StatusLine(p, -136f);
+        statusHacking = StatusLine(p, -108f);
 
-        Header(p, "현재 암호", -174f);
-        BuildPasswordCells(p, -206f);
-        BuildResetButton(p, -264f);
+        Header(p, "현재 암호", -146f);
+        BuildPasswordCells(p, -178f);
+        BuildResetButton(p, -236f);
 
-        Header(p, "보유 파일", -320f);
+        Header(p, "보유 파일", -292f);
         totalsLabel = UiFactory.Text(p, "Totals", 20f, new Color(0.25f, 0.25f, 0.25f, 1f), TextAlignmentOptions.MidlineLeft);
-        UiFactory.Place(totalsLabel.rectTransform, TopLeft, TopLeft, new Vector2(14f, -350f), new Vector2(352f, 24f));
+        UiFactory.Place(totalsLabel.rectTransform, TopLeft, TopLeft, new Vector2(14f, -322f), new Vector2(352f, 24f));
 
-        fileContent = BuildScroll(p, "FileList", new Vector2(12f, -380f), new Vector2(356f, 300f));
+        fileContent = BuildScroll(p, "FileList", new Vector2(12f, -352f), new Vector2(356f, 300f));
 
-        Header(p, "보유 증강", -690f);
-        augmentContent = BuildScroll(p, "AugmentList", new Vector2(12f, -722f), new Vector2(356f, 266f));
+        Header(p, "보유 증강", -662f);
+        augmentContent = BuildScroll(p, "AugmentList", new Vector2(12f, -694f), new Vector2(356f, 266f));
     }
 
     private void Update()
@@ -69,14 +67,9 @@ public sealed class MyFolderPanelView : MonoBehaviour
         }
 
         PlayerData playerData = gameManager.PlayerData;
-        PlayerData dummyData = gameManager.DummyPlayerData;
 
         statusFiles.text = $"개인정보 파일: {playerData.PersonalFileCount}    보유 파일: {playerData.InventoryFileCount}";
         statusDarkWeb.text = $"다크웹 점수: {playerData.DarkWebScore} / {gameManager.TargetDarkWebScore}";
-        int dummyLocks = dummyData != null ? dummyData.PersonalFileCount : 0;
-        int dummyStash = DummyPlayerActor.Instance != null ? DummyPlayerActor.Instance.CollectedFiles : 0;
-        int dummyScore = dummyData != null ? dummyData.DarkWebScore : 0;
-        statusDummy.text = $"더미 자물쇠 {dummyLocks} · 수집 {dummyStash} · 다크웹 {dummyScore}";
         statusHacking.text = GetHackingStatusText();
 
         RefreshPasswordCells(playerData);
@@ -308,6 +301,13 @@ public sealed class MyFolderPanelView : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.PlayerData != null)
         {
             GameManager.Instance.PlayerData.ResetPassword();
+
+            // 서버에 암호 변경 알림 (C_CHANGE_PASSWORD)
+            if (!(ServerClient.Current is StubServerClient))
+            {
+                byte[] payload = PacketSerializer.BuildChangePassword(GameSession.UserId);
+                ServerClient.Current.SendPacket(PacketType.C_CHANGE_PASSWORD, payload);
+            }
         }
     }
 }
