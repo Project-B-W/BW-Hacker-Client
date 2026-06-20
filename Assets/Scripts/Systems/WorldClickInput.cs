@@ -20,7 +20,8 @@ public sealed class WorldClickInput : MonoBehaviour
     {
         bool modalOpen =
             (HackingPanelView.Instance != null && HackingPanelView.Instance.IsOpen) ||
-            (InitialPasswordSetupView.Instance != null && InitialPasswordSetupView.Instance.IsOpen);
+            (InitialPasswordSetupView.Instance != null && InitialPasswordSetupView.Instance.IsOpen) ||
+            (NotARobotChallengeView.Instance != null && NotARobotChallengeView.Instance.IsOpen);
 
         if (modalOpen)
         {
@@ -130,7 +131,7 @@ public sealed class WorldClickInput : MonoBehaviour
             fileObject == null ||
             fileObject.File == null ||
             DownloadSystem.Instance == null ||
-            DownloadSystem.Instance.IsDownloading)
+            DownloadSystem.Instance.IsBusy)
         {
             return;
         }
