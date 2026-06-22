@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d24a5f93fc1c445a9ab5db7a829d6c6c, type: 3}
+  m_Name: SecurityAugmentPool
+  m_EditorClassIdentifier: Assembly-CSharp::AugmentPool
+  augments:
+  - {fileID: 11400000, guid: bc940d32f5a3b4bec985261ce62a75a3, type: 2}
+  - {fileID: 11400000, guid: e82e36b6f831d4615b7abeedefa59811, type: 2}
+  - {fileID: 11400000, guid: 47c379293bf5460e8cf6f2e2b213a82d, type: 2}

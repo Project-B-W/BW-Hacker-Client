@@ -1,0 +1,2756 @@
+fileFormatVersion: 2
+guid: 10508c132d2df4b42be203ad8dc4129d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2435429486173380150
+    second: BW_icon_list2_0
+  - first:
+      213: 5535161082468496233
+    second: BW_icon_list2_1
+  - first:
+      213: -4822393471219240457
+    second: BW_icon_list2_2
+  - first:
+      213: 6558610728637908418
+    second: BW_icon_list2_3
+  - first:
+      213: 973995422328769120
+    second: BW_icon_list2_4
+  - first:
+      213: 951265467634587400
+    second: BW_icon_list2_5
+  - first:
+      213: 4438799646547355291
+    second: BW_icon_list2_6
+  - first:
+      213: 2763389054909725344
+    second: BW_icon_list2_7
+  - first:
+      213: 4667512263339544559
+    second: BW_icon_list2_8
+  - first:
+      213: 1503505526936947831
+    second: BW_icon_list2_9
+  - first:
+      213: -3432836333226867046
+    second: BW_icon_list2_10
+  - first:
+      213: 4178894442761608018
+    second: BW_icon_list2_11
+  - first:
+      213: -6785207365076899283
+    second: BW_icon_list2_12
+  - first:
+      213: 5691367507505874600
+    second: BW_icon_list2_13
+  - first:
+      213: -8023056506173208591
+    second: BW_icon_list2_14
+  - first:
+      213: -389316556334329392
+    second: BW_icon_list2_15
+  - first:
+      213: -8648077192006511730
+    second: BW_icon_list2_16
+  - first:
+      213: -5844123091626500864
+    second: BW_icon_list2_17
+  - first:
+      213: 6965190078416893313
+    second: BW_icon_list2_18
+  - first:
+      213: -6350547823860530184
+    second: BW_icon_list2_19
+  - first:
+      213: -1784600649632701158
+    second: BW_icon_list2_20
+  - first:
+      213: 2168654587733812453
+    second: BW_icon_list2_21
+  - first:
+      213: 181553429783197193
+    second: BW_icon_list2_22
+  - first:
+      213: 7824869608134940696
+    second: BW_icon_list2_23
+  - first:
+      213: -1805031444398377960
+    second: BW_icon_list2_24
+  - first:
+      213: -5180682990521811351
+    second: BW_icon_list2_25
+  - first:
+      213: 8184156442010318530
+    second: BW_icon_list2_26
+  - first:
+      213: 1496598636408274490
+    second: BW_icon_list2_27
+  - first:
+      213: 3508294053214653630
+    second: BW_icon_list2_28
+  - first:
+      213: 5535370053568809436
+    second: BW_icon_list2_29
+  - first:
+      213: -2975726437767548241
+    second: BW_icon_list2_30
+  - first:
+      213: -7913017748081733166
+    second: BW_icon_list2_31
+  - first:
+      213: 4148384924603132573
+    second: BW_icon_list2_32
+  - first:
+      213: -9087680240369549557
+    second: BW_icon_list2_33
+  - first:
+      213: 4885810235639430726
+    second: BW_icon_list2_34
+  - first:
+      213: 5529001406445284666
+    second: BW_icon_list2_35
+  - first:
+      213: -2174729276227743795
+    second: BW_icon_list2_36
+  - first:
+      213: 5393535119870467932
+    second: BW_icon_list2_37
+  - first:
+      213: -8526942642871254504
+    second: BW_icon_list2_38
+  - first:
+      213: 5870796544399754967
+    second: BW_icon_list2_39
+  - first:
+      213: 2079352286300634900
+    second: BW_icon_list2_40
+  - first:
+      213: -6317435691858244753
+    second: BW_icon_list2_41
+  - first:
+      213: 2285312483141872801
+    second: BW_icon_list2_42
+  - first:
+      213: -9120102096528018682
+    second: BW_icon_list2_43
+  - first:
+      213: -3931405949252839482
+    second: BW_icon_list2_44
+  - first:
+      213: 1525915621852223883
+    second: BW_icon_list2_45
+  - first:
+      213: -6461880413948979682
+    second: BW_icon_list2_46
+  - first:
+      213: -1916937188418617034
+    second: BW_icon_list2_47
+  - first:
+      213: 5835328913555255781
+    second: BW_icon_list2_48
+  - first:
+      213: 2146048726804821430
+    second: BW_icon_list2_49
+  - first:
+      213: 6436422070544973041
+    second: BW_icon_list2_50
+  - first:
+      213: -685129706830187328
+    second: BW_icon_list2_51
+  - first:
+      213: -3706337055840258919
+    second: BW_icon_list2_52
+  - first:
+      213: -24997273317186959
+    second: BW_icon_list2_53
+  - first:
+      213: 4891590033288295471
+    second: BW_icon_list2_54
+  - first:
+      213: -6508164349581189184
+    second: BW_icon_list2_55
+  - first:
+      213: 7199074268785500522
+    second: BW_icon_list2_56
+  - first:
+      213: 7501001736892786136
+    second: BW_icon_list2_57
+  - first:
+      213: 1900458608468139219
+    second: BW_icon_list2_58
+  - first:
+      213: -1579103001908708853
+    second: BW_icon_list2_59
+  - first:
+      213: 3849685062056237154
+    second: BW_icon_list2_60
+  - first:
+      213: 9000655137470726696
+    second: BW_icon_list2_61
+  - first:
+      213: 5851748162159201455
+    second: BW_icon_list2_62
+  - first:
+      213: 4236697365329495101
+    second: BW_icon_list2_63
+  - first:
+      213: 825563860992242255
+    second: BW_icon_list2_64
+  - first:
+      213: 1267992998569309733
+    second: BW_icon_list2_65
+  - first:
+      213: -1866852609212601941
+    second: BW_icon_list2_66
+  - first:
+      213: 976718526735210953
+    second: BW_icon_list2_67
+  - first:
+      213: -5309295937111849503
+    second: BW_icon_list2_68
+  - first:
+      213: 8068540971506993658
+    second: BW_icon_list2_69
+  - first:
+      213: 6569372668275686454
+    second: BW_icon_list2_70
+  - first:
+      213: 442892262409249457
+    second: BW_icon_list2_71
+  - first:
+      213: -5944357134393295204
+    second: BW_icon_list2_72
+  - first:
+      213: -2050376242610579946
+    second: BW_icon_list2_73
+  - first:
+      213: 2460618368539291798
+    second: BW_icon_list2_74
+  - first:
+      213: 7579734060842362559
+    second: BW_icon_list2_75
+  - first:
+      213: -5748182988849773268
+    second: BW_icon_list2_76
+  - first:
+      213: 5873446525982903566
+    second: BW_icon_list2_77
+  - first:
+      213: -7535058839823799582
+    second: BW_icon_list2_78
+  - first:
+      213: -2484293403783877107
+    second: BW_icon_list2_79
+  - first:
+      213: -4504678499241872261
+    second: BW_icon_list2_80
+  - first:
+      213: 1533111892937514927
+    second: BW_icon_list2_81
+  - first:
+      213: -5450009344526948614
+    second: BW_icon_list2_82
+  - first:
+      213: -5283550659150525825
+    second: BW_icon_list2_83
+  - first:
+      213: 4361203414056212991
+    second: BW_icon_list2_84
+  - first:
+      213: 4085716589308441313
+    second: BW_icon_list2_85
+  - first:
+      213: 2667088281478828786
+    second: BW_icon_list2_86
+  - first:
+      213: 3658049718105652116
+    second: BW_icon_list2_87
+  - first:
+      213: 4841661291263715145
+    second: BW_icon_list2_88
+  - first:
+      213: -3253193347979880633
+    second: BW_icon_list2_89
+  - first:
+      213: 2219054581489603606
+    second: BW_icon_list2_90
+  - first:
+      213: -5406617373837351359
+    second: BW_icon_list2_91
+  - first:
+      213: -4933359594392672548
+    second: BW_icon_list2_92
+  - first:
+      213: 7030293637794932792
+    second: BW_icon_list2_93
+  - first:
+      213: 7636797056972660258
+    second: BW_icon_list2_94
+  - first:
+      213: -8681319317221781152
+    second: BW_icon_list2_95
+  - first:
+      213: -1553917964539237891
+    second: BW_icon_list2_96
+  - first:
+      213: -3627854139746065171
+    second: BW_icon_list2_97
+  - first:
+      213: 8631876299857778439
+    second: BW_icon_list2_98
+  - first:
+      213: 299194053212152116
+    second: BW_icon_list2_99
+  - first:
+      213: -8336429825628356077
+    second: BW_icon_list2_100
+  - first:
+      213: -6235691650040063463
+    second: BW_icon_list2_101
+  - first:
+      213: 3253971846711985786
+    second: BW_icon_list2_102
+  - first:
+      213: -6214473627313872293
+    second: BW_icon_list2_103
+  - first:
+      213: 2734559129801858125
+    second: BW_icon_list2_104
+  - first:
+      213: -4472344681700556425
+    second: BW_icon_list2_105
+  - first:
+      213: -841964519032750350
+    second: BW_icon_list2_106
+  - first:
+      213: -438383118983748279
+    second: BW_icon_list2_107
+  - first:
+      213: -8384764316346668907
+    second: BW_icon_list2_108
+  - first:
+      213: 720151725488414979
+    second: BW_icon_list2_109
+  - first:
+      213: 7801011890196923688
+    second: BW_icon_list2_110
+  - first:
+      213: -5121131797762841535
+    second: BW_icon_list2_111
+  - first:
+      213: 2199592834624122738
+    second: BW_icon_list2_112
+  - first:
+      213: -6033740614834319729
+    second: BW_icon_list2_113
+  - first:
+      213: 4041116394971765890
+    second: BW_icon_list2_114
+  - first:
+      213: 8779974865567985050
+    second: BW_icon_list2_115
+  - first:
+      213: -1340691887892234977
+    second: BW_icon_list2_116
+  - first:
+      213: 3408216699001664706
+    second: BW_icon_list2_117
+  - first:
+      213: -2199115076144206334
+    second: BW_icon_list2_118
+  - first:
+      213: -630311353404678814
+    second: BW_icon_list2_119
+  - first:
+      213: -7779459214965456692
+    second: BW_icon_list2_120
+  - first:
+      213: -6061740580389565665
+    second: BW_icon_list2_121
+  - first:
+      213: -3949478052370469904
+    second: BW_icon_list2_122
+  - first:
+      213: -8923521941682620164
+    second: BW_icon_list2_123
+  - first:
+      213: -1330691265111508134
+    second: BW_icon_list2_124
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BW_icon_list2_0
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 954
+        width: 225
+        height: 251
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e50e6d6326cc120800000000000000
+      internalID: 2435429486173380150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_1
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 960
+        width: 256
+        height: 239
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963f91f8da7d0dc40800000000000000
+      internalID: 5535161082468496233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_2
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 945
+        width: 191
+        height: 253
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f170d420ba631db0800000000000000
+      internalID: -4822393471219240457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_3
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 1022
+        width: 6
+        height: 13
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5478c65bdd40b50800000000000000
+      internalID: 6558610728637908418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_4
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 945
+        width: 194
+        height: 260
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a43c81da3548d00800000000000000
+      internalID: 973995422328769120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_5
+      rect:
+        serializedVersion: 2
+        x: 1683
+        y: 950
+        width: 192
+        height: 254
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807947d17e2933d00800000000000000
+      internalID: 951265467634587400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_6
+      rect:
+        serializedVersion: 2
+        x: 2045
+        y: 959
+        width: 202
+        height: 226
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96a591c2c8c99d30800000000000000
+      internalID: 4438799646547355291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_7
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 893
+        width: 48
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aab81254b7895620800000000000000
+      internalID: 2763389054909725344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_8
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 893
+        width: 24
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef02298ca556c040800000000000000
+      internalID: 4667512263339544559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_9
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 893
+        width: 76
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77cc9e29f468dd410800000000000000
+      internalID: 1503505526936947831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_10
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 893
+        width: 24
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9645f9fa8d1c50d0800000000000000
+      internalID: -3432836333226867046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_11
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 893
+        width: 46
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25bd8aeda5a6ef930800000000000000
+      internalID: 4178894442761608018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_12
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 893
+        width: 46
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a2a3dd9d916d1a0800000000000000
+      internalID: -6785207365076899283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_13
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 893
+        width: 155
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a6861b089ccbfe40800000000000000
+      internalID: 5691367507505874600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_14
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 893
+        width: 46
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7c8a89d9068a090800000000000000
+      internalID: -8023056506173208591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_15
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 893
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1938a97aed89af0800000000000000
+      internalID: -389316556334329392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_16
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 892
+        width: 18
+        height: 36
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e835b440d9bdbf780800000000000000
+      internalID: -8648077192006511730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_17
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 892
+        width: 19
+        height: 37
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00dd1fbf20185eea0800000000000000
+      internalID: -5844123091626500864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_18
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 893
+        width: 25
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1853d11297359a060800000000000000
+      internalID: 6965190078416893313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_19
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 893
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3c9ad96625ed7a0800000000000000
+      internalID: -6350547823860530184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_20
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 893
+        width: 9
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1526b41a23db37e0800000000000000
+      internalID: -1784600649632701158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_21
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 893
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e425668bdb981e10800000000000000
+      internalID: 2168654587733812453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_22
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 893
+        width: 24
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9063bf9e1e1058200800000000000000
+      internalID: 181553429783197193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_23
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 893
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81812ae5375879c60800000000000000
+      internalID: 7824869608134940696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_24
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 893
+        width: 179
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814793cf67d33f6e0800000000000000
+      internalID: -1805031444398377960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_25
+      rect:
+        serializedVersion: 2
+        x: 1670
+        y: 893
+        width: 74
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ef900c4448a18b0800000000000000
+      internalID: -5180682990521811351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_26
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 893
+        width: 76
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6ff382ce6f39170800000000000000
+      internalID: 8184156442010318530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_27
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 893
+        width: 71
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ef27ec78cf4c410800000000000000
+      internalID: 1496598636408274490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_28
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 893
+        width: 104
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc89798ad6ffa030800000000000000
+      internalID: 3508294053214653630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_29
+      rect:
+        serializedVersion: 2
+        x: 2164
+        y: 893
+        width: 48
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9cd4f6cb591dc40800000000000000
+      internalID: 5535370053568809436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_30
+      rect:
+        serializedVersion: 2
+        x: 2214
+        y: 893
+        width: 20
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa27028229814b6d0800000000000000
+      internalID: -2975726437767548241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_31
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 851
+        width: 101
+        height: 36
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d11a3878405f2290800000000000000
+      internalID: -7913017748081733166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_32
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 852
+        width: 24
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a2e8e1c16029930800000000000000
+      internalID: 4148384924603132573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_33
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 852
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fbf6058f212e180800000000000000
+      internalID: -9087680240369549557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_35
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 588
+        width: 252
+        height: 219
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d6ec93c75fabc40800000000000000
+      internalID: 5529001406445284666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_36
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 595
+        width: 243
+        height: 205
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf8dc7de3fc1d1e0800000000000000
+      internalID: -2174729276227743795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_37
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 593
+        width: 244
+        height: 209
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f19778d9fa9da40800000000000000
+      internalID: 5393535119870467932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_38
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 577
+        width: 219
+        height: 242
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812478f08d63aa980800000000000000
+      internalID: -8526942642871254504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_39
+      rect:
+        serializedVersion: 2
+        x: 2037
+        y: 586
+        width: 243
+        height: 218
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6c9813a52497150800000000000000
+      internalID: 5870796544399754967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_42
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 581
+        width: 195
+        height: 232
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1acef66689f07bf10800000000000000
+      internalID: 2285312483141872801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_43
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 518
+        width: 104
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603f62da673ee6180800000000000000
+      internalID: -9120102096528018682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_44
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 518
+        width: 69
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c75dee5e17d079c0800000000000000
+      internalID: -3931405949252839482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_45
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 518
+        width: 8
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8998b56c242d2510800000000000000
+      internalID: 1525915621852223883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_46
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 517
+        width: 127
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e165481000ac256a0800000000000000
+      internalID: -6461880413948979682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_47
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 517
+        width: 71
+        height: 36
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631829398cba565e0800000000000000
+      internalID: -1916937188418617034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_48
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 517
+        width: 44
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1f600eab04bf050800000000000000
+      internalID: 5835328913555255781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_49
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 524
+        width: 130
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b571ef52fb48cd10800000000000000
+      internalID: 2146048726804821430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_50
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 517
+        width: 151
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc315385c3c25950800000000000000
+      internalID: 6436422070544973041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_51
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 517
+        width: 92
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4b15f592eed76f0800000000000000
+      internalID: -685129706830187328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_52
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 518
+        width: 20
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99436c0b512709cc0800000000000000
+      internalID: -3706337055840258919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_53
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 518
+        width: 23
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1726393cc1137aff0800000000000000
+      internalID: -24997273317186959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_54
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 517
+        width: 47
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f247df0f73b62e340800000000000000
+      internalID: 4891590033288295471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_55
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 512
+        width: 42
+        height: 40
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf1a5b710b5ea5a0800000000000000
+      internalID: -6508164349581189184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_56
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 517
+        width: 46
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a616d96b7ef38e360800000000000000
+      internalID: 7199074268785500522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_57
+      rect:
+        serializedVersion: 2
+        x: 2037
+        y: 518
+        width: 47
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d525137659e81860800000000000000
+      internalID: 7501001736892786136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_58
+      rect:
+        serializedVersion: 2
+        x: 2078
+        y: 518
+        width: 24
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc931c0909cf5a10800000000000000
+      internalID: 1900458608468139219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_59
+      rect:
+        serializedVersion: 2
+        x: 2098
+        y: 518
+        width: 25
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0a7a7baf26e51ae0800000000000000
+      internalID: -1579103001908708853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_60
+      rect:
+        serializedVersion: 2
+        x: 2130
+        y: 518
+        width: 23
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2685dfcda24dc6530800000000000000
+      internalID: 3849685062056237154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_61
+      rect:
+        serializedVersion: 2
+        x: 2154
+        y: 517
+        width: 111
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 822ccb6f820c8ec70800000000000000
+      internalID: 9000655137470726696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_62
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 482
+        width: 230
+        height: 36
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac4b8813f5953150800000000000000
+      internalID: 5851748162159201455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_63
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 178
+        width: 240
+        height: 240
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d344c498ec5cbca30800000000000000
+      internalID: 4236697365329495101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_64
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 170
+        width: 237
+        height: 257
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42b7d125fdf47b00800000000000000
+      internalID: 825563860992242255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_67
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 165
+        width: 276
+        height: 284
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9589f33500e8d00800000000000000
+      internalID: 976718526735210953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_68
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 157
+        width: 261
+        height: 269
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5060d99779156b0800000000000000
+      internalID: -5309295937111849503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_69
+      rect:
+        serializedVersion: 2
+        x: 2021
+        y: 168
+        width: 261
+        height: 261
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af90c5eb34739ff60800000000000000
+      internalID: 8068540971506993658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_70
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 169
+        width: 229
+        height: 254
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c7bb1c2a91b2b50800000000000000
+      internalID: 6569372668275686454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_74
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 88
+        width: 147
+        height: 44
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690f5988e5fd52220800000000000000
+      internalID: 2460618368539291798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_75
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 97
+        width: 92
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6207c18ff903960800000000000000
+      internalID: 7579734060842362559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_76
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 97
+        width: 20
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c258aadd60a5a30b0800000000000000
+      internalID: -5748182988849773268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_77
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 97
+        width: 23
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d867c1f7ca28150800000000000000
+      internalID: 5873446525982903566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_78
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 93
+        width: 90
+        height: 39
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eaa2aa58e71e6790800000000000000
+      internalID: -7535058839823799582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_79
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 97
+        width: 47
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ead95cf44068dd0800000000000000
+      internalID: -2484293403783877107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_80
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 97
+        width: 47
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74395195ca2c71c0800000000000000
+      internalID: -4504678499241872261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_81
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 97
+        width: 24
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf9773d425b64510800000000000000
+      internalID: 1533111892937514927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_82
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 97
+        width: 27
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af669e4606dad54b0800000000000000
+      internalID: -5450009344526948614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_83
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 97
+        width: 22
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a4d804bae0da6b0800000000000000
+      internalID: -5283550659150525825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_84
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 97
+        width: 87
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff99a00066b168c30800000000000000
+      internalID: 4361203414056212991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_85
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 97
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e276a6479163b830800000000000000
+      internalID: 4085716589308441313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_86
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 97
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2172249a6630520800000000000000
+      internalID: 2667088281478828786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_87
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 97
+        width: 74
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49bb76266d004c230800000000000000
+      internalID: 3658049718105652116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_88
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 97
+        width: 64
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947688cca49013340800000000000000
+      internalID: 4841661291263715145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_89
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 97
+        width: 7
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747defbd2e55ad2d0800000000000000
+      internalID: -3253193347979880633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_90
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 97
+        width: 22
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61414e2826aabce10800000000000000
+      internalID: 2219054581489603606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_91
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 97
+        width: 109
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14628fbd426d7f4b0800000000000000
+      internalID: -5406617373837351359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_92
+      rect:
+        serializedVersion: 2
+        x: 1670
+        y: 97
+        width: 48
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6a5f2469f298bb0800000000000000
+      internalID: -4933359594392672548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_93
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 97
+        width: 24
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838a473c0de909160800000000000000
+      internalID: 7030293637794932792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_94
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 97
+        width: 27
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e9a9a367a5bf960800000000000000
+      internalID: 7636797056972660258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_95
+      rect:
+        serializedVersion: 2
+        x: 1761
+        y: 97
+        width: 48
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061524b9312c58780800000000000000
+      internalID: -8681319317221781152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_96
+      rect:
+        serializedVersion: 2
+        x: 1811
+        y: 97
+        width: 86
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df96a8128df5f6ae0800000000000000
+      internalID: -1553917964539237891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_97
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 97
+        width: 23
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4618f81e547adc0800000000000000
+      internalID: -3627854139746065171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_98
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 97
+        width: 52
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707d226d2c59ac770800000000000000
+      internalID: 8631876299857778439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_99
+      rect:
+        serializedVersion: 2
+        x: 2080
+        y: 97
+        width: 24
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431ae9cf763f62400800000000000000
+      internalID: 299194053212152116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_100
+      rect:
+        serializedVersion: 2
+        x: 2105
+        y: 97
+        width: 56
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 312437ced3d0f4c80800000000000000
+      internalID: -8336429825628356077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_101
+      rect:
+        serializedVersion: 2
+        x: 2170
+        y: 97
+        width: 21
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a1e7e7b7f5679a0800000000000000
+      internalID: -6235691650040063463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_102
+      rect:
+        serializedVersion: 2
+        x: 2193
+        y: 97
+        width: 7
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76c360872e682d20800000000000000
+      internalID: 3253971846711985786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_103
+      rect:
+        serializedVersion: 2
+        x: 2251
+        y: 63
+        width: 94
+        height: 58
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b526ce16921c1c9a0800000000000000
+      internalID: -6214473627313872293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_104
+      rect:
+        serializedVersion: 2
+        x: 1714
+        y: 55
+        width: 24
+        height: 34
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c142d4a0b13f520800000000000000
+      internalID: 2734559129801858125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BW_icon_list2_105
+      rect:
+        serializedVersion: 2
+        x: 1739
+        y: 55
+        width: 113
+        height: 35
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771812e153a0fe1c0800000000000000
+      internalID: -4472344681700556425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d66db4ee857da4b24a17f094c1ced7f2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":3.0},"gridSpriteSize":{"x":428.0,"y":427.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.0,"y":1.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":1,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      BW_icon_list2_0: 2435429486173380150
+      BW_icon_list2_1: 5535161082468496233
+      BW_icon_list2_10: -3432836333226867046
+      BW_icon_list2_100: -8336429825628356077
+      BW_icon_list2_101: -6235691650040063463
+      BW_icon_list2_102: 3253971846711985786
+      BW_icon_list2_103: -6214473627313872293
+      BW_icon_list2_104: 2734559129801858125
+      BW_icon_list2_105: -4472344681700556425
+      BW_icon_list2_11: 4178894442761608018
+      BW_icon_list2_12: -6785207365076899283
+      BW_icon_list2_13: 5691367507505874600
+      BW_icon_list2_14: -8023056506173208591
+      BW_icon_list2_15: -389316556334329392
+      BW_icon_list2_16: -8648077192006511730
+      BW_icon_list2_17: -5844123091626500864
+      BW_icon_list2_18: 6965190078416893313
+      BW_icon_list2_19: -6350547823860530184
+      BW_icon_list2_2: -4822393471219240457
+      BW_icon_list2_20: -1784600649632701158
+      BW_icon_list2_21: 2168654587733812453
+      BW_icon_list2_22: 181553429783197193
+      BW_icon_list2_23: 7824869608134940696
+      BW_icon_list2_24: -1805031444398377960
+      BW_icon_list2_25: -5180682990521811351
+      BW_icon_list2_26: 8184156442010318530
+      BW_icon_list2_27: 1496598636408274490
+      BW_icon_list2_28: 3508294053214653630
+      BW_icon_list2_29: 5535370053568809436
+      BW_icon_list2_3: 6558610728637908418
+      BW_icon_list2_30: -2975726437767548241
+      BW_icon_list2_31: -7913017748081733166
+      BW_icon_list2_32: 4148384924603132573
+      BW_icon_list2_33: -9087680240369549557
+      BW_icon_list2_34: 4885810235639430726
+      BW_icon_list2_35: 5529001406445284666
+      BW_icon_list2_36: -2174729276227743795
+      BW_icon_list2_37: 5393535119870467932
+      BW_icon_list2_38: -8526942642871254504
+      BW_icon_list2_39: 5870796544399754967
+      BW_icon_list2_4: 973995422328769120
+      BW_icon_list2_40: 2079352286300634900
+      BW_icon_list2_41: -6317435691858244753
+      BW_icon_list2_42: 2285312483141872801
+      BW_icon_list2_43: -9120102096528018682
+      BW_icon_list2_44: -3931405949252839482
+      BW_icon_list2_45: 1525915621852223883
+      BW_icon_list2_46: -6461880413948979682
+      BW_icon_list2_47: -1916937188418617034
+      BW_icon_list2_48: 5835328913555255781
+      BW_icon_list2_49: 2146048726804821430
+      BW_icon_list2_5: 951265467634587400
+      BW_icon_list2_50: 6436422070544973041
+      BW_icon_list2_51: -685129706830187328
+      BW_icon_list2_52: -3706337055840258919
+      BW_icon_list2_53: -24997273317186959
+      BW_icon_list2_54: 4891590033288295471
+      BW_icon_list2_55: -6508164349581189184
+      BW_icon_list2_56: 7199074268785500522
+      BW_icon_list2_57: 7501001736892786136
+      BW_icon_list2_58: 1900458608468139219
+      BW_icon_list2_59: -1579103001908708853
+      BW_icon_list2_6: 4438799646547355291
+      BW_icon_list2_60: 3849685062056237154
+      BW_icon_list2_61: 9000655137470726696
+      BW_icon_list2_62: 5851748162159201455
+      BW_icon_list2_63: 4236697365329495101
+      BW_icon_list2_64: 825563860992242255
+      BW_icon_list2_65: 1267992998569309733
+      BW_icon_list2_66: -1866852609212601941
+      BW_icon_list2_67: 976718526735210953
+      BW_icon_list2_68: -5309295937111849503
+      BW_icon_list2_69: 8068540971506993658
+      BW_icon_list2_7: 2763389054909725344
+      BW_icon_list2_70: 6569372668275686454
+      BW_icon_list2_71: 442892262409249457
+      BW_icon_list2_72: -5944357134393295204
+      BW_icon_list2_73: -2050376242610579946
+      BW_icon_list2_74: 2460618368539291798
+      BW_icon_list2_75: 7579734060842362559
+      BW_icon_list2_76: -5748182988849773268
+      BW_icon_list2_77: 5873446525982903566
+      BW_icon_list2_78: -7535058839823799582
+      BW_icon_list2_79: -2484293403783877107
+      BW_icon_list2_8: 4667512263339544559
+      BW_icon_list2_80: -4504678499241872261
+      BW_icon_list2_81: 1533111892937514927
+      BW_icon_list2_82: -5450009344526948614
+      BW_icon_list2_83: -5283550659150525825
+      BW_icon_list2_84: 4361203414056212991
+      BW_icon_list2_85: 4085716589308441313
+      BW_icon_list2_86: 2667088281478828786
+      BW_icon_list2_87: 3658049718105652116
+      BW_icon_list2_88: 4841661291263715145
+      BW_icon_list2_89: -3253193347979880633
+      BW_icon_list2_9: 1503505526936947831
+      BW_icon_list2_90: 2219054581489603606
+      BW_icon_list2_91: -5406617373837351359
+      BW_icon_list2_92: -4933359594392672548
+      BW_icon_list2_93: 7030293637794932792
+      BW_icon_list2_94: 7636797056972660258
+      BW_icon_list2_95: -8681319317221781152
+      BW_icon_list2_96: -1553917964539237891
+      BW_icon_list2_97: -3627854139746065171
+      BW_icon_list2_98: 8631876299857778439
+      BW_icon_list2_99: 299194053212152116
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
